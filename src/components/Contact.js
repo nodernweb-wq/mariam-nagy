@@ -1,3 +1,4 @@
+
 import { wa } from "@/lib/utils";
 import Icon from "./Icon";
 import SocialIcon from "./SocialIcon";
@@ -12,6 +13,13 @@ export default function Contact({ c }) {
         <p className="rv mx-auto mt-3.5 max-w-[340px] text-[15.5px] leading-[1.5] text-cream/90">{CTA.text}</p>
         <a href={wa(CONTACT)} rel="noopener" className="btn btn-clay mt-6 !h-[52px] w-full"><Icon n="whatsapp" className="h-5 w-5" />{CTA.whatsapp}</a>
         <ul className="mt-5 flex justify-center gap-4">
+  {CONTACT.email && (
+  <li>
+    <a href={`mailto:${CONTACT.email}`} aria-label="Email" className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/15 transition duration-300 hover:-translate-y-0.5 hover:bg-white/25">
+      <Icon n="mail" className="h-[19px] w-[19px]" />
+    </a>
+  </li>
+)}
           {SOCIALS.filter((x) => x.url).map((x) => (
             <li key={x.label + x.url}><a href={x.url} target="_blank" rel="noopener noreferrer" aria-label={x.label} className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/15 transition duration-300 hover:-translate-y-0.5 hover:bg-white/25"><SocialIcon n={x.icon} className="h-[19px] w-[19px]" /></a></li>
           ))}
