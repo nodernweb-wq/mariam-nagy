@@ -76,6 +76,7 @@ export const SCHEMA = [
   ] },
   { k: "PROCESS", l: "خطوات العمل", t: "group", fields: [T("eyebrow", "العنوان الصغير"), T("title", "العنوان"), R("steps", "الخطوات", [T("lead", "العنوان"), T("text", "الوصف")], { max: 8, titleKey: "lead" })] },
   { k: "CTA", l: "قسم التواصل", t: "group", fields: [T("eyebrow", "العنوان الصغير"), T("title", "العنوان"), A("text", "النص"), T("whatsapp", "زر واتساب"), T("drive", "زر Drive")] },
+  { k: "ROBOT", l: "الروبوت المساعد", t: "group", fields: [T("bubble", "السؤال اللي بيظهر (فاضي = بدون فقاعة)", { max: 60 }), T("hint", "الجملة الصغيرة (مثال tap me!)", { max: 24 }), T("title", "عنوان النافذة", { max: 60 }), R("items", "الأقسام في النافذة (فاضي = الروبوت يختفي)", [T("label", "الاسم", { max: 30 }), T("text", "وصف قصير", { max: 60 }), T("href", "الرابط (مثال #work)", { max: 60 })], { max: 8, titleKey: "label" })] },
   { k: "FOOTER", l: "الفوتر", t: "group", fields: [T("text", "النص")] },
 ];
 const ctrl = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;

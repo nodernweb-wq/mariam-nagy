@@ -265,6 +265,20 @@ export const CTA = {
   drive: "View all my work on Google Drive",
 };
 
+export const ROBOT = {
+  bubble: "Want to know more about me?",
+  hint: "tap me!",
+  title: "What would you like to know?",
+  items: [
+    { label: "Who I am", text: "A quick intro and my numbers", href: "#about" },
+    { label: "My work", text: "Strategies, calendars, scripts", href: "#work" },
+    { label: "Services", text: "What I can do for your brand", href: "#services" },
+    { label: "My path", text: "Where I started and where I am", href: "#path" },
+    { label: "Results", text: "Real organic reach", href: "#proof" },
+    { label: "Let's talk", text: "Message me on WhatsApp or email", href: "#contact" },
+  ],
+};
+
 export const FOOTER = { text: SITE.copyright };
 
-export const DEFAULTS = { SITE, CONTACT, SOCIALS, SECTIONS, NAV, HERO, BRANDS, ABOUT, WORK, SERVICES, PATH, PROOF, STRATEGY, WRITING, PROCESS, CTA, FOOTER };
+export const DEFAULTS = { SITE, CONTACT, SOCIALS, SECTIONS, NAV, HERO, BRANDS, ABOUT, WORK, SERVICES, PATH, PROOF, STRATEGY, WRITING, PROCESS, CTA, ROBOT, FOOTER };

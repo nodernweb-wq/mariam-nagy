@@ -68,3 +68,20 @@ section[id] { scroll-margin-top: 72px; }
 /* dashboard (/admin) */
 .adm { background: #f7f0e3; color: #4a2f1d; }
 .adm ::selection { background: #d4a84c; color: #402818; }
+
+/* smooth anchor scrolling (CSS only, no library => no INP cost) */
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+/* helper robot */
+@keyframes bot-in { from { opacity: 0; transform: translateY(60px) scale(.5) rotate(-12deg); } 60% { transform: translateY(-6px) scale(1.06) rotate(3deg); } to { opacity: 1; transform: none; } }
+@keyframes bot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes bot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes bot-led { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes bubble-life { 0% { opacity: 0; transform: translateY(10px) scale(.8); } 8%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(6px) scale(.9); visibility: hidden; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(.95); } to { opacity: 1; transform: none; } }
+.bot { animation: bot-in .9s cubic-bezier(.2,.9,.3,1.2) .4s both, bot-bob 3.2s ease-in-out 1.4s infinite; }
+.bot-eyes { transform-box: fill-box; transform-origin: center; animation: bot-blink 4s infinite; }
+.bot-led { animation: bot-led 1.4s infinite; }
+.bot-bubble { animation: bubble-life 8s ease 1.4s both; transform-origin: bottom right; }
+.bot-pop { animation: pop-in .35s cubic-bezier(.16,1,.3,1) both; transform-origin: bottom right; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bot, .bot-eyes, .bot-led, .bot-bubble, .bot-pop { animation: none; } .bot-bubble { opacity: 1; } }

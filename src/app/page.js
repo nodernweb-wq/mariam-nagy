@@ -12,6 +12,7 @@ import Writing from "@/components/Writing";
 import Process from "@/components/Process";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import Robot from "@/components/Robot";
 import WhatsAppFab from "@/components/WhatsAppFab";
 
 const MAP = { hero: Hero, brands: Brands, about: About, work: WorkSection, services: Services, path: Path, proof: Proof, strategy: Strategy, writing: Writing, process: Process, contact: Contact };
@@ -23,7 +24,8 @@ export default async function Page() {
       <Nav c={c} />
       <main>{c.SECTIONS.filter((s) => s.on && MAP[s.id]).map((s) => { const C = MAP[s.id]; return <C key={s.id} c={c} />; })}</main>
       <Footer c={c} />
-      <WhatsAppFab c={c} />
+      {/* <WhatsAppFab c={c} /> */}
+      <Robot c={c} />
     </>
   );
 }
