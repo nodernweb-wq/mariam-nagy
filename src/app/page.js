@@ -1,0 +1,29 @@
+import { getContent } from "@/lib/content";
+import Nav from "@/components/Nav";
+import Hero from "@/components/Hero";
+import Brands from "@/components/Brands";
+import About from "@/components/About";
+import WorkSection from "@/components/WorkSection";
+import Services from "@/components/Services";
+import Path from "@/components/Path";
+import Proof from "@/components/Proof";
+import Strategy from "@/components/Strategy";
+import Writing from "@/components/Writing";
+import Process from "@/components/Process";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+import WhatsAppFab from "@/components/WhatsAppFab";
+
+const MAP = { hero: Hero, brands: Brands, about: About, work: WorkSection, services: Services, path: Path, proof: Proof, strategy: Strategy, writing: Writing, process: Process, contact: Contact };
+
+export default async function Page() {
+  const c = await getContent();
+  return (
+    <>
+      <Nav c={c} />
+      <main>{c.SECTIONS.filter((s) => s.on && MAP[s.id]).map((s) => { const C = MAP[s.id]; return <C key={s.id} c={c} />; })}</main>
+      <Footer c={c} />
+      <WhatsAppFab c={c} />
+    </>
+  );
+}
