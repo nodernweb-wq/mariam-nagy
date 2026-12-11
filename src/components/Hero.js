@@ -7,7 +7,7 @@ export default function Hero({ c }) {
   return (
     <section
       id="top"
-      className="relative isolate h-[calc(100vh-44px)] h-[calc(100svh-44px)] min-h-[600px] max-h-[900px] overflow-hidden bg-brown text-cream lg:h-auto lg:max-h-none lg:min-h-[max(640px,100svh)] lg:bg-deep lg:pt-[72px]"
+      className="relative isolate h-[100vh] h-[100svh] min-h-[560px] overflow-hidden bg-brown pt-[72px] text-cream lg:h-auto lg:min-h-[max(640px,100svh)] lg:bg-deep"
     >
       <div className="wrap flex h-full flex-col justify-end pb-6 lg:grid lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-14 lg:pb-12 lg:pt-6">
         <div className="absolute inset-0 -z-10 lg:relative lg:z-0 lg:order-2 lg:aspect-[516/500] lg:w-full lg:justify-self-end lg:overflow-hidden lg:rounded-[32px]">
@@ -21,7 +21,7 @@ export default function Hero({ c }) {
               className="object-[50%_18%] lg:object-[50%_30%]"
             />
           </div>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(64,40,24,.96)_0%,rgba(91,58,36,.55)_20%,rgba(91,58,36,.22)_42%,rgba(91,58,36,.6)_75%,rgba(64,40,24,.88)_100%)] lg:hidden" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(64,40,24,.96)_0%,rgba(91,58,36,.55)_20%,rgba(91,58,36,.22)_42%,rgba(91,58,36,.7)_75%,rgba(64,40,24,.92)_100%)] lg:hidden" />
         </div>
         <div className="lg:order-1 lg:max-w-[540px]">
           <h1
@@ -61,7 +61,7 @@ export default function Hero({ c }) {
                   href={q.href}
                   className="group flex flex-col items-center gap-2 lg:w-14"
                 >
-                  <span className="grid h-[52px] w-[52px] place-items-center rounded-full border border-white/25 bg-black/10 text-cream backdrop-blur-[2px] transition duration-300 group-hover:border-gold group-hover:text-gold lg:h-14 lg:w-14 lg:bg-transparent lg:backdrop-blur-none">
+                  <span className="grid h-[52px] w-[52px] place-items-center rounded-full bg-white text-brown shadow-soft transition duration-300 group-hover:-translate-y-0.5 group-hover:text-wine lg:h-14 lg:w-14 lg:border lg:border-white/25 lg:bg-transparent lg:text-cream lg:shadow-none lg:group-hover:translate-y-0 lg:group-hover:border-gold lg:group-hover:text-gold">
                     <Icon n={q.icon} className="h-[19px] w-[19px]" />
                   </span>
                   <span className="text-[12.5px] font-medium text-cream/90">
