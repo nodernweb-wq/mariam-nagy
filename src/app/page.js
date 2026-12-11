@@ -2,6 +2,7 @@ import { getContent } from "@/lib/content";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Brands from "@/components/Brands";
+import Companies from "@/components/Companies";
 import About from "@/components/About";
 import WorkSection from "@/components/WorkSection";
 import Services from "@/components/Services";
@@ -15,7 +16,7 @@ import Footer from "@/components/Footer";
 import Robot from "@/components/Robot";
 import WhatsAppFab from "@/components/WhatsAppFab";
 
-const MAP = { hero: Hero, brands: Brands, about: About, work: WorkSection, services: Services, path: Path, proof: Proof, strategy: Strategy, writing: Writing, process: Process, contact: Contact };
+const MAP = { hero: Hero, brands: Brands, companies: Companies, about: About, work: WorkSection, services: Services, path: Path, proof: Proof, strategy: Strategy, writing: Writing, process: Process, contact: Contact };
 
 export default async function Page() {
   const c = await getContent();
