@@ -17,7 +17,15 @@ export default function Companies({ c }) {
     </li>
   ));
   return (
-    <section id="companies" aria-label="Companies" className="cv border-b border-line bg-white py-5">
+        <section
+      id="companies"
+      aria-label="Companies"
+      className="cv border-b border-line bg-[#efe1c6] py-5"
+      style={{
+        backgroundImage:
+          "repeating-linear-gradient(90deg, rgba(123,45,58,.09) 0, rgba(123,45,58,.09) 1px, transparent 1px, transparent 6px)",
+      }}
+    >
       <p className="rv text-center font-mono text-[12px] uppercase tracking-[.1em] text-wine">{COMPANIES.label}</p>
       <div className="mt-4 overflow-hidden">
         <ul className="marquee marquee-rev" style={{ animationDuration: `${Math.max(20, Math.round(rep * items.length * 3))}s` }}>{Array.from({ length: rep * 2 }, (_, k) => row(k))}</ul>
