@@ -61,7 +61,7 @@ export default function Hero({ c }) {
                   href={q.href}
                   className="group flex flex-col items-center gap-2 lg:w-14"
                 >
-                  <span className="grid h-[52px] w-[52px] place-items-center rounded-full bg-white text-brown shadow-soft transition duration-300 group-hover:-translate-y-0.5 group-hover:text-wine lg:h-14 lg:w-14 lg:border lg:border-white/25 lg:bg-transparent lg:text-cream lg:shadow-none lg:group-hover:translate-y-0 lg:group-hover:border-gold lg:group-hover:text-gold">
+                        <span className="grid h-[52px] w-[52px] place-items-center rounded-full border border-white/25 bg-[#402818]/55 text-cream backdrop-blur-sm transition duration-300 group-hover:-translate-y-0.5 group-hover:border-gold group-hover:text-gold lg:h-14 lg:w-14 lg:bg-[#402818]/40">
                     <Icon n={q.icon} className="h-[19px] w-[19px]" />
                   </span>
                   <span className="text-[12.5px] font-medium text-cream/90">
