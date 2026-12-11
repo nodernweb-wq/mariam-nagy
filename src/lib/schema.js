@@ -17,7 +17,7 @@ const LINE = [["wine", "عنابي"], ["gold", "ذهبي"], ["brown", "بني"]]
 const DOT = [["wine", "عنابي"], ["gold", "ذهبي"], ["clay", "طين"], ["brown", "بني"], ["gray", "رمادي"]];
 const CATS = [["strategy", "Strategy"], ["calendars", "Calendars"], ["scripts", "Scripts"], ["campaigns", "Campaigns"]];
 
-export const SECTION_LABELS = { hero: "الهيرو", brands: "البراندات", about: "عني", work: "الأعمال", services: "الخدمات", path: "المسار (My Path)", proof: "النتائج (Clients & Impact)", strategy: "الاستراتيجية", writing: "الكتابة والسكريبتات", process: "خطوات العمل", contact: "التواصل" };
+export const SECTION_LABELS = { hero: "الهيرو", brands: "البراندات", companies: "الشركات (Trusted by)", about: "عني", work: "الأعمال", services: "الخدمات", path: "المسار (My Path)", proof: "النتائج (Clients & Impact)", strategy: "الاستراتيجية", writing: "الكتابة والسكريبتات", process: "خطوات العمل", contact: "التواصل" };
 export const SECTION_IDS = Object.keys(SECTION_LABELS);
 
 export const SCHEMA = [
@@ -40,6 +40,7 @@ export const SCHEMA = [
     R("quick", "الأيقونات الدائرية", [T("label", "الاسم"), S("icon", "الأيقونة", ICONS_QUICK), T("href", "الرابط", { max: 60 })], { fixed: true, titleKey: "label" }),
   ] },
   { k: "BRANDS", l: "البراندات", t: "group", fields: [T("label", "العنوان"), R("items", "البراندات", [T("name", "الاسم"), M("logo", "اللوجو", "image", { maxW: 300 })], { max: 60, titleKey: "name" })] },
+    { k: "COMPANIES", l: "الشركات (Trusted by)", t: "group", fields: [T("label", "العنوان"), R("items", "الشركات", [T("name", "الاسم"), M("logo", "اللوجو", "image", { maxW: 400 })], { max: 60, titleKey: "name" })] },
   { k: "ABOUT", l: "عني", t: "group", fields: [
     T("title", "العنوان"), M("image", "الصورة", "image", { maxW: 600 }), T("alt", "وصف الصورة"), A("text", "النص", { max: 800 }), A("quote", "الاقتباس", { max: 300 }),
     R("stats", "الأرقام (3)", [T("value", "الرقم", { max: 12 }), T("label", "الوصف"), S("tone", "اللون", TONE2)], { fixed: true, titleKey: "label" }),
@@ -107,10 +108,16 @@ export function clean(f, v, d, ctx = {}) {
       if (f.fixed && d) return d.map((base, i) => build(v[i], base));
       return v.slice(0, f.max || 60).map((it) => build(it, undefined));
     }
-    case "sections": {
+        case "sections": {
       const seen = new Set(); const out = [];
       for (const s of Array.isArray(v) ? v : []) if (SECTION_IDS.includes(s?.id) && !seen.has(s.id)) { seen.add(s.id); out.push({ id: s.id, on: !!s.on }); }
-      for (const id of SECTION_IDS) if (!seen.has(id)) out.push({ id, on: true });
+      // a section missing from saved data is inserted right after the section that precedes it by default (not at the end of the page)
+      SECTION_IDS.forEach((id, n) => {
+        if (seen.has(id)) return;
+        let at = 0;
+        for (let p = n - 1; p >= 0; p--) { const idx = out.findIndex((s) => s.id === SECTION_IDS[p]); if (idx >= 0) { at = idx + 1; break; } }
+        out.splice(at, 0, { id, on: true }); seen.add(id);
+      });
       return out;
     }
     default: return d;
