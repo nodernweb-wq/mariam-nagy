@@ -49,6 +49,7 @@ section[id] { scroll-margin-top: 72px; }
 .pop { animation: pop .55s var(--ease) both; animation-delay: calc(var(--i, 0) * .06s); }
 .marquee { display: flex; width: max-content; animation: marquee 30s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
+.marquee-rev { animation-direction: reverse; }
 .stamp { transform: rotate(-11deg); }
 @supports (animation-timeline: view()) {
   .rv { animation: rv linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
