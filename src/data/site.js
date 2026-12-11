@@ -48,6 +48,7 @@ export const SOCIALS = [
 export const SECTIONS = [
   { id: "hero", on: true },
   { id: "brands", on: true },
+     { id: "companies", on: true },
   { id: "about", on: true },
   { id: "work", on: true },
   { id: "services", on: true },
@@ -102,7 +103,18 @@ export const BRANDS = {
     { name: "Brand 8", logo: "/images/brands/8.webp" },
   ],
 };
-
+export const COMPANIES = {
+  label: "Companies that trust me",
+  // logo: wide logo in /public/images/companies (optional, the name is shown as text until you add it)
+  items: [
+    { name: "Company 1", logo: "/images/companies/1.webp" },
+    { name: "Company 2", logo: "/images/companies/2.webp" },
+    { name: "Company 3", logo: "/images/companies/3.webp" },
+    { name: "Company 4", logo: "/images/companies/4.webp" },
+    { name: "Company 5", logo: "/images/companies/5.webp" },
+    { name: "Company 6", logo: "/images/companies/6.webp" },
+  ],
+};
 export const ABOUT = {
   title: "About me",
   image: "/images/about.webp",
@@ -281,4 +293,4 @@ export const ROBOT = {
 
 export const FOOTER = { text: SITE.copyright };
 
-export const DEFAULTS = { SITE, CONTACT, SOCIALS, SECTIONS, NAV, HERO, BRANDS, ABOUT, WORK, SERVICES, PATH, PROOF, STRATEGY, WRITING, PROCESS, CTA, ROBOT, FOOTER };
+export const DEFAULTS = { SITE, CONTACT, SOCIALS, SECTIONS, NAV, HERO, BRANDS, COMPANIES, ABOUT, WORK, SERVICES, PATH, PROOF, STRATEGY, WRITING, PROCESS, CTA, ROBOT, FOOTER };
