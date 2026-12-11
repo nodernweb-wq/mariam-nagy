@@ -13,7 +13,15 @@ export default function Brands({ c }) {
     </li>
   ));
   return (
-    <section id="brands" aria-label="Brands" className="cv bg-white py-5">
+    <section
+      id="brands"
+      aria-label="Brands"
+      className="cv border-y border-line bg-cream py-5"
+      style={{
+        backgroundImage:
+          "repeating-linear-gradient(90deg, rgba(91,58,36,.07) 0, rgba(91,58,36,.07) 1px, transparent 1px, transparent 6px)",
+      }}
+    >
       <p className="rv text-center font-mono text-[12px] uppercase tracking-[.1em] text-wine">{BRANDS.label}</p>
       <div className="mt-4 overflow-hidden">
         <ul className="marquee" style={{ animationDuration: `${Math.max(20, Math.round(rep * BRANDS.items.length * 1.5))}s` }}>{Array.from({ length: rep * 2 }, (_, k) => row(k))}</ul>
