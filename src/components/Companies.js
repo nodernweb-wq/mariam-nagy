@@ -1,34 +1,30 @@
-import Image from "next/image";
-import { exists } from "@/lib/assets";
+import LogoRow from "./LogoRow";
+
+const Star = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" className="text-gold" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.7 4.9 2.6 8.3 8.5 10.5-5.9 2.2-7.8 5.6-8.5 10.5C11.3 17.6 9.4 14.2 3.5 12 9.4 9.8 11.3 6.4 12 1.5z" /></svg>
+);
+
+const Divider = () => (
+  <div className="mx-auto flex max-w-[760px] items-center gap-3" aria-hidden="true">
+    <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/50" />
+    <Star />
+    <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/50" />
+  </div>
+);
 
 export default function Companies({ c }) {
-  const { COMPANIES } = c;
-  const items = COMPANIES?.items || [];
-  if (!items.length) return null;
-  // enough copies so every half is wider than any screen (each item ~128px wide)
-  const rep = Math.max(1, Math.ceil(2400 / (items.length * 128)));
-  const row = (dup) => items.map((b, i) => (
-    <li key={`${dup}${i}`} aria-hidden={dup ? true : undefined} className="mx-2 shrink-0">
-      <span className="relative grid h-11 w-28 place-items-center overflow-hidden rounded-xl border-[1.5px] border-line bg-white">
-        {exists(b.logo)
-          ? <Image src={b.logo} alt={dup ? "" : b.name} fill sizes="112px" className="object-contain p-1.5" />
-          : <span className="truncate px-2 text-[11.5px] font-semibold text-brown">{b.name}</span>}
-      </span>
-    </li>
-  ));
+  const groups = (c.COMPANIES?.groups || []).filter((g) => g?.items?.length);
+  if (!groups.length) return null;
   return (
-        <section
-      id="companies"
-      aria-label="Companies"
-      className="cv border-b border-line bg-[#efe1c6] py-5"
-      style={{
-        backgroundImage:
-          "repeating-linear-gradient(90deg, rgba(123,45,58,.09) 0, rgba(123,45,58,.09) 1px, transparent 1px, transparent 6px)",
-      }}
-    >
-      <p className="rv text-center font-mono text-[12px] uppercase tracking-[.1em] text-wine">{COMPANIES.label}</p>
-      <div className="mt-4 overflow-hidden">
-        <ul className="marquee marquee-rev" style={{ animationDuration: `${Math.max(20, Math.round(rep * items.length * 3))}s` }}>{Array.from({ length: rep * 2 }, (_, k) => row(k))}</ul>
+    <section id="companies" aria-label="Companies" className="scl-b relative bg-[#f4eadb] pb-12 pt-1">
+      <div className="wrap">
+        {groups.map((g, i) => (
+          <div key={i}>
+            {i === 0 && <Divider />}
+            <LogoRow data={g} icon="users" />
+            {i < groups.length - 1 && <Divider />}
+          </div>
+        ))}
       </div>
     </section>
   );

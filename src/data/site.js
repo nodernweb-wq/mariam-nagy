@@ -105,15 +105,18 @@ export const BRANDS = {
   ],
 };
 export const COMPANIES = {
-  label: "Companies that trust me",
-  // logo: wide logo in /public/images/companies (optional, the name is shown as text until you add it)
-  items: [
-    { name: "Company 1", logo: "/images/companies/1.webp" },
-    { name: "Company 2", logo: "/images/companies/2.webp" },
-    { name: "Company 3", logo: "/images/companies/3.webp" },
-    { name: "Company 4", logo: "/images/companies/4.webp" },
-    { name: "Company 5", logo: "/images/companies/5.webp" },
-    { name: "Company 6", logo: "/images/companies/6.webp" },
+  // each group = one company + the logos of its clients. Write *word* in the label to make it italic
+  groups: [
+    {
+      label: "Selected Clients at *Company 1*",
+      items: [
+        { name: "Client 1", logo: "/images/companies/1.webp" },
+        { name: "Client 2", logo: "/images/companies/2.webp" },
+        { name: "Client 3", logo: "/images/companies/3.webp" },
+        { name: "Client 4", logo: "/images/companies/4.webp" },
+        { name: "Client 5", logo: "/images/companies/5.webp" },
+      ],
+    },
   ],
 };
 export const ABOUT = {

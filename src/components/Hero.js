@@ -21,7 +21,7 @@ export default function Hero({ c }) {
               className="object-[50%_18%] lg:object-[50%_30%]"
             />
           </div>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(64,40,24,.96)_0%,rgba(91,58,36,.55)_20%,rgba(91,58,36,.22)_42%,rgba(91,58,36,.7)_75%,rgba(64,40,24,.92)_100%)] lg:hidden" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(64,40,24,.96)_0%,rgba(91,58,36,.55)_20%,rgba(91,58,36,.22)_42%,rgba(91,58,36,.7)_75%,#5b3a24_100%)] lg:hidden" />
         </div>
         <div className="lg:order-1 lg:max-w-[540px]">
           <h1
