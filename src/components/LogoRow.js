@@ -9,9 +9,16 @@ const ICONS = {
 // *word* in the title becomes italic
 const fancy = (s) => String(s || "").split("*").map((p, i) => (i % 2 ? <em key={i} className="font-semibold">{p}</em> : p));
 
-function Logo({ b, cls, px, named }) {
+// how many logos are visible per screen: base 3 · sm 4 · md 6 · lg 8
+const CAPS = [3, 4, 6, 8];
+const showCls = (i) => (i < 3 ? "" : i < 4 ? "hidden sm:grid" : i < 6 ? "hidden md:grid" : "hidden lg:grid");
+const badgeCls = ["grid sm:hidden", "hidden sm:grid md:hidden", "hidden md:grid lg:hidden", "hidden lg:grid"];
+
+const SIZE = "h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12";
+
+function Logo({ b, cls = "", px, named, ring }) {
   return (
-    <span className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-white ${cls}`}>
+    <span className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-white ${ring ? "ring-2 ring-[#f4eadb]" : ""} ${cls}`}>
       {exists(b.logo)
         ? <Image src={b.logo} alt={named ? b.name : ""} fill sizes={`${px}px`} className="object-contain p-1" />
         : <span className="text-[11px] font-bold text-brown/60">{(b.name || "?").trim().charAt(0).toUpperCase()}</span>}
@@ -22,26 +29,30 @@ function Logo({ b, cls, px, named }) {
 export default function LogoRow({ data, icon = "briefcase" }) {
   const items = data?.items || [];
   if (!items.length) return null;
-  const shown = items.slice(0, 4);
-  const more = items.length - shown.length;
+  const n = items.length;
+  const top = items.slice(0, CAPS[CAPS.length - 1]);
   return (
-    <details className="group mx-auto max-w-[760px]">
+    <details className="group mx-auto max-w-[760px] lg:max-w-[900px]">
       <summary
         aria-label={String(data.label || "").replace(/\*/g, "")}
-        className="flex cursor-pointer list-none items-center gap-3 py-4 [&::-webkit-details-marker]:hidden"
+        className="flex cursor-pointer list-none items-center gap-2.5 py-4 sm:gap-3 [&::-webkit-details-marker]:hidden"
       >
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#ecdfc8] text-brown">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[icon]}</svg>
+        <span className="relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#ecdfc8] text-brown">
+          {data.iconImage && exists(data.iconImage)
+            ? <Image src={data.iconImage} alt="" fill sizes="36px" className="object-contain p-1.5" />
+            : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[icon]}</svg>}
         </span>
         <span className="h-9 w-px shrink-0 bg-brown/15" aria-hidden="true" />
-        <span className="min-w-0 flex-1 font-serif text-[15px] font-bold leading-[1.15] text-brown sm:text-[18px]">{fancy(data.label)}</span>
-        <span className="flex shrink-0 items-center gap-1">
-          {shown.map((b, i) => <Logo key={i} b={b} cls="h-8 w-8" px={32} />)}
-          {more > 0 && <span className="grid h-8 min-w-8 place-items-center rounded-full border border-line bg-white px-1 text-[11px] font-semibold text-brown">+{more}</span>}
+        <span className="min-w-0 max-w-[46%] font-serif text-[13px] font-bold leading-[1.2] text-brown sm:max-w-none sm:text-[16px] lg:text-[19px]">{fancy(data.label)}</span>
+        <span className="flex shrink-0 items-center -space-x-2.5 sm:-space-x-2">
+          {top.map((b, i) => <Logo key={i} b={b} cls={`${SIZE} ${showCls(i)}`} px={48} ring />)}
+          {CAPS.map((cap, k) => n - cap > 0 && (
+            <span key={k} className={`${badgeCls[k]} ${SIZE} shrink-0 place-items-center rounded-full border border-line bg-white text-[11px] font-semibold text-brown ring-2 ring-[#f4eadb] sm:text-[12px]`}>+{n - cap}</span>
+          ))}
         </span>
-        <svg className="shrink-0 text-brown transition-transform duration-300 group-open:rotate-90" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+        <svg className="ms-auto shrink-0 text-brown transition-transform duration-300 group-open:rotate-90" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
       </summary>
-      <ul className="grid grid-cols-4 gap-x-2 gap-y-4 pb-5 pt-1 sm:grid-cols-6">
+      <ul className="grid grid-cols-4 gap-x-2 gap-y-4 pb-5 pt-1 sm:grid-cols-6 lg:grid-cols-8">
         {items.map((b, i) => (
           <li key={i} className="flex flex-col items-center gap-1.5 text-center">
             <Logo b={b} cls="h-14 w-14" px={56} named />

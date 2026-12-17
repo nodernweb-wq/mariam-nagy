@@ -8,6 +8,10 @@ const P = {
   snapchat: <path d="M12 3.5c2.6 0 4.2 1.9 4.2 4.4v2.3c.4.4 1.2.5 1.9.8-.2.9-1 1-1.8 1.2.4 1.1 1.4 2 2.6 2.4-.3.7-1.2.9-2 1-.2.4-.4.9-.9.9-.6 0-1.2-.3-2.1-.3s-1.4.9-2.9.9-2-.9-2.9-.9-1.5.3-2.1.3c-.5 0-.7-.5-.9-.9-.8-.1-1.7-.3-2-1 1.2-.4 2.2-1.3 2.6-2.4-.8-.2-1.6-.3-1.8-1.2.7-.3 1.5-.4 1.9-.8V7.9c0-2.5 1.600-4.4 4.200-4.400z" />,
   link: <path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M14 10a4 4 0 0 0-5.6 0l-3 3A4 4 0 0 0 11 18.600l1-1" />,
 };
-export default function SocialIcon({ n, className = "h-5 w-5" }) {
+export default function SocialIcon({ n, image, className = "h-5 w-5" }) {
+  if (image) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={image} alt="" aria-hidden="true" decoding="async" className={`${className} object-contain`} />;
+  }
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>{P[n] || P.link}</svg>;
 }

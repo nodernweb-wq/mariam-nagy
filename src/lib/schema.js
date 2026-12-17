@@ -118,6 +118,7 @@ export const SCHEMA = [
         ["link", "لينك عام"],
       ]),
       T("label", "اسم الزر", { max: 24 }),
+      M("iconImage", "أيقونة مخصصة (فاضي = الافتراضية)", "image", { maxW: 200 }),
       U("url", "اللينك"),
     ],
   },
@@ -153,6 +154,9 @@ export const SCHEMA = [
         [
           T("label", "الاسم"),
           S("icon", "الأيقونة", ICONS_QUICK),
+          M("iconImage", "أيقونة مخصصة (فاضي = الافتراضية)", "image", {
+            maxW: 200,
+          }),
           T("href", "الرابط", { max: 60 }),
         ],
         { fixed: true, titleKey: "label" },
@@ -165,6 +169,7 @@ export const SCHEMA = [
     t: "group",
     fields: [
       T("label", "العنوان"),
+      M("iconImage", "أيقونة القسم (فاضي = الافتراضية)", "image", { maxW: 200 }),
       R(
         "items",
         "البراندات",
@@ -187,6 +192,7 @@ export const SCHEMA = [
             "العنوان (مثال: Selected Clients at *ReachX*، الكلمة بين نجمتين بتبقى مائلة)",
             { max: 80 },
           ),
+          M("iconImage", "أيقونة الشركة (فاضي = الافتراضية)", "image", { maxW: 200 }),
           R(
             "items",
             "لوجوهات العملاء",
@@ -305,10 +311,19 @@ export const SCHEMA = [
             max: 16,
           }),
           U("href", "لينك خارجي (اختياري)"),
-                R("details", "تفاصيل العمل (صفحة About، فاضي = الزر مخفي)", [
-        S("icon", "الأيقونة", ICONS_ABOUT), T("label", "العنوان (مثال: Campaign Objective)", { max: 40 }),
-        A("value", "القيمة (كل سطر جديد = نقطة، سطر واحد = فقرة)", { max: 600 }),
-      ], { max: 12, titleKey: "label" }),
+          R(
+            "details",
+            "تفاصيل العمل (صفحة About، فاضي = الزر مخفي)",
+            [
+              S("icon", "الأيقونة", ICONS_ABOUT),
+              M("iconImage", "أيقونة مخصصة (فاضي = الافتراضية)", "image", { maxW: 200 }),
+              T("label", "العنوان (مثال: Campaign Objective)", { max: 40 }),
+              A("value", "القيمة (كل سطر جديد = نقطة، سطر واحد = فقرة)", {
+                max: 600,
+              }),
+            ],
+            { max: 12, titleKey: "label" },
+          ),
         ],
         { max: 40, titleKey: "title" },
       ),
@@ -472,7 +487,9 @@ export const SCHEMA = [
       T("bubble", "السؤال اللي بيظهر (فاضي = بدون فقاعة)", { max: 60 }),
       T("hint", "الجملة الصغيرة (مثال tap me!)", { max: 24 }),
       T("title", "عنوان النافذة", { max: 60 }),
-      M("image", "صورة الروبوت (فاضي = الشكل الافتراضي)", "image", { maxW: 300 }),
+      M("image", "صورة الروبوت (فاضي = الشكل الافتراضي)", "image", {
+        maxW: 300,
+      }),
       R(
         "items",
         "الأقسام في النافذة (فاضي = الروبوت يختفي)",
@@ -485,6 +502,15 @@ export const SCHEMA = [
       ),
     ],
   },
+    { k: "ICONS", l: "أيقونات الموقع", t: "group", fields: [
+    M("whatsapp", "أيقونة واتساب (زر التواصل)", "image", { maxW: 200 }),
+    M("mail", "أيقونة الإيميل", "image", { maxW: 200 }),
+    M("drive", "أيقونة Google Drive", "image", { maxW: 200 }),
+    M("arrow", "أيقونة السهم (الأزرار والروبوت)", "image", { maxW: 200 }),
+    M("menu", "أيقونة القائمة (الموبايل)", "image", { maxW: 200 }),
+    M("close", "أيقونة الإغلاق", "image", { maxW: 200 }),
+    M("play", "أيقونة تشغيل الفيديو", "image", { maxW: 200 }),
+  ] },
   { k: "FOOTER", l: "الفوتر", t: "group", fields: [T("text", "النص")] },
 ];
 const ctrl = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;

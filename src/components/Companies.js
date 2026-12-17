@@ -5,7 +5,7 @@ const Star = () => (
 );
 
 const Divider = () => (
-  <div className="mx-auto flex max-w-[760px] items-center gap-3" aria-hidden="true">
+  <div className="mx-auto flex max-w-[760px] items-center gap-3 lg:max-w-[900px]" aria-hidden="true">
     <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/50" />
     <Star />
     <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/50" />

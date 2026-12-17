@@ -568,26 +568,14 @@ export const ROBOT = {
 };
 
 export const FOOTER = { text: SITE.copyright };
-
-export const DEFAULTS = {
-  SITE,
-  CONTACT,
-  SOCIALS,
-  SECTIONS,
-  NAV,
-  HERO,
-  BRANDS,
-  COMPANIES,
-  ABOUT,
-  CERTS,
-  WORK,
-  SERVICES,
-  PATH,
-  PROOF,
-  STRATEGY,
-  WRITING,
-  PROCESS,
-  CTA,
-  ROBOT,
-  FOOTER,
+// custom icon images (empty = the built-in icon). Keys are the icon names used across the site
+export const ICONS = {
+  whatsapp: "",
+  mail: "",
+  drive: "",
+  arrow: "",
+  menu: "",
+  close: "",
+  play: "",
 };
+export const DEFAULTS = { SITE, CONTACT, SOCIALS, SECTIONS, NAV, HERO, BRANDS, COMPANIES, ABOUT, CERTS, WORK, SERVICES, PATH, PROOF, STRATEGY, WRITING, PROCESS, CTA, ROBOT, FOOTER, ICONS };
