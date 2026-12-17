@@ -15,8 +15,9 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Robot from "@/components/Robot";
 import WhatsAppFab from "@/components/WhatsAppFab";
+import Certificates from "@/components/Certificates";
 
-const MAP = { hero: Hero, brands: Brands, companies: Companies, about: About, work: WorkSection, services: Services, path: Path, proof: Proof, strategy: Strategy, writing: Writing, process: Process, contact: Contact };
+const MAP = { hero: Hero, brands: Brands, companies: Companies, about: About, certs: Certificates, work: WorkSection, services: Services, path: Path, proof: Proof, strategy: Strategy, writing: Writing, process: Process, contact: Contact };
 
 export default async function Page() {
   const c = await getContent();

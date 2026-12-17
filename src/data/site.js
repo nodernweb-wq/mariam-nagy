@@ -50,6 +50,7 @@ export const SECTIONS = [
   { id: "brands", on: true },
      { id: "companies", on: true },
   { id: "about", on: true },
+  { id: "certs", on: true },
   { id: "work", on: true },
   { id: "services", on: true },
   { id: "path", on: true },
@@ -128,7 +129,16 @@ export const ABOUT = {
     { value: "30+", label: "Campaigns", tone: "brown" },
   ],
 };
-
+export const CERTS = {
+  eyebrow: "PROFESSIONAL DEVELOPMENT",
+  title: "Certifications",
+  text: "Professional learning, proven knowledge.",
+  button: "View Certificate",
+  // image: the certificate picture · alt: short description (SEO) · href: link to the original certificate (optional, the button is hidden when empty)
+  items: [
+    { image: "/images/certs/1.webp", alt: "Certificate of completion", href: "" },
+  ],
+};
 export const WORK = {
   title: "My work",
   hint: "tap any card to preview",
@@ -293,4 +303,4 @@ export const ROBOT = {
 
 export const FOOTER = { text: SITE.copyright };
 
-export const DEFAULTS = { SITE, CONTACT, SOCIALS, SECTIONS, NAV, HERO, BRANDS, COMPANIES, ABOUT, WORK, SERVICES, PATH, PROOF, STRATEGY, WRITING, PROCESS, CTA, ROBOT, FOOTER };
+export const DEFAULTS = { SITE, CONTACT, SOCIALS, SECTIONS, NAV, HERO, BRANDS, COMPANIES, ABOUT, CERTS, WORK, SERVICES, PATH, PROOF, STRATEGY, WRITING, PROCESS, CTA, ROBOT, FOOTER };

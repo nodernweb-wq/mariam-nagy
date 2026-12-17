@@ -17,7 +17,7 @@ const LINE = [["wine", "عنابي"], ["gold", "ذهبي"], ["brown", "بني"]]
 const DOT = [["wine", "عنابي"], ["gold", "ذهبي"], ["clay", "طين"], ["brown", "بني"], ["gray", "رمادي"]];
 const CATS = [["strategy", "Strategy"], ["calendars", "Calendars"], ["scripts", "Scripts"], ["campaigns", "Campaigns"]];
 
-export const SECTION_LABELS = { hero: "الهيرو", brands: "البراندات", companies: "الشركات (Trusted by)", about: "عني", work: "الأعمال", services: "الخدمات", path: "المسار (My Path)", proof: "النتائج (Clients & Impact)", strategy: "الاستراتيجية", writing: "الكتابة والسكريبتات", process: "خطوات العمل", contact: "التواصل" };
+export const SECTION_LABELS = { hero: "الهيرو", brands: "البراندات", companies: "الشركات (Trusted by)", about: "عني", certs: "الشهادات", work: "الأعمال", services: "الخدمات", path: "المسار (My Path)", proof: "النتائج (Clients & Impact)", strategy: "الاستراتيجية", writing: "الكتابة والسكريبتات", process: "خطوات العمل", contact: "التواصل" };
 export const SECTION_IDS = Object.keys(SECTION_LABELS);
 
 export const SCHEMA = [
@@ -44,6 +44,10 @@ export const SCHEMA = [
   { k: "ABOUT", l: "عني", t: "group", fields: [
     T("title", "العنوان"), M("image", "الصورة", "image", { maxW: 600 }), T("alt", "وصف الصورة"), A("text", "النص", { max: 800 }), A("quote", "الاقتباس", { max: 300 }),
     R("stats", "الأرقام (3)", [T("value", "الرقم", { max: 12 }), T("label", "الوصف"), S("tone", "اللون", TONE2)], { fixed: true, titleKey: "label" }),
+  ] },
+    { k: "CERTS", l: "الشهادات", t: "group", fields: [
+    T("eyebrow", "العنوان الصغير"), T("title", "العنوان"), A("text", "الجملة تحت العنوان", { max: 200 }), T("button", "نص الزر", { max: 30 }),
+    R("items", "الشهادات (أضف / احذف / رتّب)", [M("image", "صورة الشهادة", "image", { maxW: 1400 }), T("alt", "وصف الشهادة (SEO)", { max: 120 }), U("href", "لينك الشهادة الأصلية (فاضي = الزر مخفي)")], { max: 6, titleKey: "alt" }),
   ] },
   { k: "WORK", l: "الأعمال", t: "group", fields: [
     T("title", "العنوان"), T("hint", "الجملة المكتوبة بخط اليد"), { k: "initial", l: "عدد الأعمال قبل Show more", t: "number", min: 2, max: 24 }, T("more", "نص Show more", { max: 20 }), T("less", "نص Show less", { max: 20 }), 
