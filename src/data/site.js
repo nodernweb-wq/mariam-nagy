@@ -194,10 +194,24 @@ export const WORK = {
       ratio: "",
       href: "",
       details: [
-  { icon: "target", label: "Campaign Objective", value: "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience." },
-  { icon: "layers", label: "Campaign Type", value: "Educational Awareness Campaign" },
-  { icon: "clapper", label: "Execution & Deliverables", value: "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision" },
-],
+        {
+          icon: "target",
+          label: "Campaign Objective",
+          value:
+            "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience.",
+        },
+        {
+          icon: "layers",
+          label: "Campaign Type",
+          value: "Educational Awareness Campaign",
+        },
+        {
+          icon: "clapper",
+          label: "Execution & Deliverables",
+          value:
+            "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision",
+        },
+      ],
     },
     {
       id: "w2",
@@ -211,10 +225,24 @@ export const WORK = {
       ratio: "",
       href: "",
       details: [
-  { icon: "target", label: "Campaign Objective", value: "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience." },
-  { icon: "layers", label: "Campaign Type", value: "Educational Awareness Campaign" },
-  { icon: "clapper", label: "Execution & Deliverables", value: "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision" },
-],
+        {
+          icon: "target",
+          label: "Campaign Objective",
+          value:
+            "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience.",
+        },
+        {
+          icon: "layers",
+          label: "Campaign Type",
+          value: "Educational Awareness Campaign",
+        },
+        {
+          icon: "clapper",
+          label: "Execution & Deliverables",
+          value:
+            "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision",
+        },
+      ],
     },
     {
       id: "w3",
@@ -228,10 +256,24 @@ export const WORK = {
       ratio: "",
       href: "",
       details: [
-  { icon: "target", label: "Campaign Objective", value: "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience." },
-  { icon: "layers", label: "Campaign Type", value: "Educational Awareness Campaign" },
-  { icon: "clapper", label: "Execution & Deliverables", value: "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision" },
-],
+        {
+          icon: "target",
+          label: "Campaign Objective",
+          value:
+            "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience.",
+        },
+        {
+          icon: "layers",
+          label: "Campaign Type",
+          value: "Educational Awareness Campaign",
+        },
+        {
+          icon: "clapper",
+          label: "Execution & Deliverables",
+          value:
+            "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision",
+        },
+      ],
     },
     {
       id: "w4",
@@ -245,10 +287,24 @@ export const WORK = {
       ratio: "",
       href: "",
       details: [
-  { icon: "target", label: "Campaign Objective", value: "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience." },
-  { icon: "layers", label: "Campaign Type", value: "Educational Awareness Campaign" },
-  { icon: "clapper", label: "Execution & Deliverables", value: "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision" },
-],
+        {
+          icon: "target",
+          label: "Campaign Objective",
+          value:
+            "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience.",
+        },
+        {
+          icon: "layers",
+          label: "Campaign Type",
+          value: "Educational Awareness Campaign",
+        },
+        {
+          icon: "clapper",
+          label: "Execution & Deliverables",
+          value:
+            "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision",
+        },
+      ],
     },
     {
       id: "w5",
@@ -262,10 +318,24 @@ export const WORK = {
       ratio: "",
       href: "",
       details: [
-  { icon: "target", label: "Campaign Objective", value: "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience." },
-  { icon: "layers", label: "Campaign Type", value: "Educational Awareness Campaign" },
-  { icon: "clapper", label: "Execution & Deliverables", value: "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision" },
-],
+        {
+          icon: "target",
+          label: "Campaign Objective",
+          value:
+            "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience.",
+        },
+        {
+          icon: "layers",
+          label: "Campaign Type",
+          value: "Educational Awareness Campaign",
+        },
+        {
+          icon: "clapper",
+          label: "Execution & Deliverables",
+          value:
+            "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision",
+        },
+      ],
     },
     {
       id: "w6",
@@ -279,10 +349,24 @@ export const WORK = {
       ratio: "",
       href: "",
       details: [
-  { icon: "target", label: "Campaign Objective", value: "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience." },
-  { icon: "layers", label: "Campaign Type", value: "Educational Awareness Campaign" },
-  { icon: "clapper", label: "Execution & Deliverables", value: "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision" },
-],
+        {
+          icon: "target",
+          label: "Campaign Objective",
+          value:
+            "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience.",
+        },
+        {
+          icon: "layers",
+          label: "Campaign Type",
+          value: "Educational Awareness Campaign",
+        },
+        {
+          icon: "clapper",
+          label: "Execution & Deliverables",
+          value:
+            "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision",
+        },
+      ],
     },
   ],
 };
@@ -461,6 +545,7 @@ export const CTA = {
 };
 
 export const ROBOT = {
+  image: "",
   bubble: "Want to know more about me?",
   hint: "tap me!",
   title: "What would you like to know?",

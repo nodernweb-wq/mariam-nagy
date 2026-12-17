@@ -7,7 +7,7 @@ const inp =
   "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[14px] text-ink outline-none transition focus:border-clay/60";
 const lbl = "mb-1.5 block text-[12px] font-bold text-ink/60";
 
-export function Field({ f, value, path, ctx, parent }) {
+export function Fields({ fields, value, path, ctx }) {
   return (
     <div className="grid gap-4">
       {fields
@@ -28,8 +28,7 @@ export function Field({ f, value, path, ctx, parent }) {
     </div>
   );
 }
-
-export function Field({ f, value, path, ctx }) {
+export function Field({ f, value, path, ctx, parent }) {
   const set = (v) => ctx.set(path, v);
   if (f.t === "group")
     return (
