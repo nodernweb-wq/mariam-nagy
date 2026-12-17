@@ -150,10 +150,10 @@ export const WORK = {
   less: "Show less",
   allLabel: "All", // text of the first filter chip
   filters: [
-    { id: "strategy", label: "Strategy" },
-    { id: "calendars", label: "Calendars" },
-    { id: "scripts", label: "Scripts" },
-    { id: "campaigns", label: "Campaigns" },
+    { id: "strategy", label: "Strategy", subs: [{ id: "brand", label: "Brand" }, { id: "audience", label: "Audience" }] },
+    { id: "calendars", label: "Calendars", subs: [] },
+    { id: "scripts", label: "Scripts", subs: [{ id: "reels", label: "Reels" }, { id: "captions", label: "Captions" }] },
+    { id: "campaigns", label: "Campaigns", subs: [] },
   ],
   // type: image | video · cover: the image (or the video's thumbnail) · video: mp4 to play in the preview (optional) · href: external link (optional)
   items: [

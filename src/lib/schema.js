@@ -253,8 +253,17 @@ export const SCHEMA = [
       T("allLabel", "اسم الفلتر الأول (All)", { max: 20 }),
       R(
         "filters",
-        "التصنيفات (أضف / احذف / رتّب)",
-        [ID(), T("label", "اسم التصنيف", { max: 24 })],
+        "التصنيفات الرئيسية (أضف / احذف / رتّب)",
+        [
+          ID(),
+          T("label", "اسم التصنيف", { max: 24 }),
+          R(
+            "subs",
+            "التصنيفات الفرعية (تظهر تحت الرئيسي لما يتضغط)",
+            [ID(), T("label", "اسم التصنيف الفرعي", { max: 24 })],
+            { max: 12, titleKey: "label" },
+          ),
+        ],
         { max: 10, titleKey: "label" },
       ),
       R(
@@ -275,6 +284,7 @@ export const SCHEMA = [
             showIf: ["type", "video"],
           }),
           { k: "cat", l: "التصنيف", t: "cat" },
+          { k: "sub", l: "التصنيف الفرعي (اختياري)", t: "sub" },
           T("label", "الكلمة الصغيرة (اختياري)", { max: 24 }),
           T("title", "العنوان (اختياري، لو فاضي مش بيظهر)"),
           A("text", "الوصف (اختياري)", { max: 300 }),
@@ -504,6 +514,7 @@ export function clean(f, v, d, ctx = {}) {
         : (d ?? f.min ?? 0);
     }
     case "cat":
+    case "sub":
       return typeof v === "string" && /^[a-z0-9_-]{1,24}$/.test(v)
         ? v
         : d || "";

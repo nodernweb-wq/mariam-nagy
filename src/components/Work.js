@@ -5,26 +5,43 @@ import Icon from "./Icon";
 // `covers` = {id: server-rendered <Img/>} so next/image stays on the server.
 const ratioOf = (v) => { const m = /^\s*(\d+(?:\.\d+)?)\s*[:x×/]\s*(\d+(?:\.\d+)?)\s*$/.exec(v || ""); if (!m) return "16 / 10"; const r = m[1] / m[2]; return r > 0.3 && r < 3.5 ? `${m[1]} / ${m[2]}` : "16 / 10"; };
 
+const chip = (on) => `h-[42px] shrink-0 rounded-full border px-[18px] text-[15px] font-medium transition duration-300 active:scale-95 ${on ? "border-brown bg-brown text-cream" : "border-line bg-white text-brown hover:-translate-y-0.5"}`;
+const chip2 = (on) => `h-9 shrink-0 rounded-full border px-4 text-[13.5px] font-medium transition duration-300 active:scale-95 ${on ? "border-clay bg-clay text-cream" : "border-line bg-white/70 text-brown hover:-translate-y-0.5"}`;
+
 export default function Work({ covers, data: WORK }) {
   const [f, setF] = useState("all");
+  const [sf, setSf] = useState("all");
   const [sel, setSel] = useState(null);
   const step = WORK.initial || 6;
   const [n, setN] = useState(step);
   const dlg = useRef(null);
-  const all = WORK.items.filter((w) => f === "all" || w.cat === f);
+
+  const mains = WORK.filters.filter((t) => t.id !== "all");
+  const subs = (mains.find((t) => t.id === f)?.subs || []).filter((s) => s.id);
+  const all = WORK.items.filter((w) => (f === "all" || w.cat === f) && (sf === "all" || w.sub === sf));
   const list = all.slice(0, n);
+  const pickMain = (id) => { setF(id); setSf("all"); setN(step); };
+  const pickSub = (id) => { setSf(id); setN(step); };
   const open = (w) => { setSel(w); requestAnimationFrame(() => dlg.current?.showModal()); };
   const close = () => { dlg.current?.close(); setSel(null); };
 
   return (
     <>
       <div role="tablist" aria-label="Filter work" className="no-scrollbar -mx-5 mt-4 flex gap-2.5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-        {[{ id: "all", label: WORK.allLabel || "All" }, ...WORK.filters.filter((t) => t.id !== "all")].map((t) => (
-          <button key={t.id} role="tab" aria-selected={f === t.id} onClick={() => { setF(t.id); setN(step); }} className={`h-[42px] shrink-0 rounded-full border px-[18px] text-[15px] font-medium transition duration-300 active:scale-95 ${f === t.id ? "border-brown bg-brown text-cream" : "border-line bg-white text-brown hover:-translate-y-0.5"}`}>{t.label}</button>
+        {[{ id: "all", label: WORK.allLabel || "All" }, ...mains].map((t) => (
+          <button key={t.id} role="tab" aria-selected={f === t.id} onClick={() => pickMain(t.id)} className={chip(f === t.id)}>{t.label}</button>
         ))}
       </div>
 
-      <ul key={f} className="mt-5 columns-1 gap-4 sm:columns-2 lg:columns-3 lg:gap-5">
+      {subs.length > 0 && (
+        <div key={f} role="tablist" aria-label="Filter sub category" className="pop no-scrollbar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+          {[{ id: "all", label: WORK.allLabel || "All" }, ...subs].map((t) => (
+            <button key={t.id} role="tab" aria-selected={sf === t.id} onClick={() => pickSub(t.id)} className={chip2(sf === t.id)}>{t.label}</button>
+          ))}
+        </div>
+      )}
+
+      <ul key={`${f}-${sf}`} className="mt-5 columns-1 gap-4 sm:columns-2 lg:columns-3 lg:gap-5">
         {list.map((w, i) => (
           <li key={w.id} className="pop mb-4 break-inside-avoid lg:mb-5" style={{ "--i": i % 4 }}>
             <button type="button" onClick={() => open(w)} aria-label={`Preview: ${w.title}`} className="group block w-full overflow-hidden rounded-[20px] bg-white text-left shadow-card transition duration-500 hover:-translate-y-1">
@@ -64,7 +81,6 @@ export default function Work({ covers, data: WORK }) {
                 {sel.href && <a href={sel.href} target="_blank" rel="noopener noreferrer" className="btn btn-clay mt-4 w-full">Open <Icon n="arrow" className="h-[18px] w-[18px]" /></a>}
               </div>
             )}
-
           </div>
         )}
       </dialog>
