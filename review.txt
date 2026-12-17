@@ -1,0 +1,2470 @@
+﻿
+===== src\components\Icon.js =====
+
+"use client";
+import { useCustomIcons } from "./IconProvider";
+const P = {
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m15.8 8.2-2 5.6-5.6 2 2-5.6z" />
+    </>
+  ),
+  pen: (
+    <>
+      <path d="M4 6h11M4 10h8M4 14h5" />
+      <path d="m14 19 .8-3.2 5-5a1.6 1.6 0 0 1 2.3 2.3l-5 5z" />
+    </>
+  ),
+  doc: (
+    <>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5M9 13h6M9 17h6" />
+    </>
+  ),
+  mega: (
+    <>
+      <path d="m3 11 17-5v12L3 14z" />
+      <path d="M7 14.5a3 3 0 0 0 5.6 1.3" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="3.5" y="5" width="17" height="16" rx="2.5" />
+      <path d="M8 3v4M16 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" />
+    </>
+  ),
+  whatsapp: (
+    <>
+      <path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3 21l4.7-1.3A8.8 8.8 0 1 0 12 3.2z" />
+      <path
+        d="M9 8.3c.3 2.6 2.700 5 5.400 5.400l1.300-1.300-2.100-1-1 .8c-.9-.4-1.700-1.200-2.100-2.100l.8-1-1-2.100z"
+        fill="currentColor"
+        stroke="none"
+      />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m3.5 7.5 8.500 6 8.500-6" />
+    </>
+  ),
+  instagram: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="5" />
+      <circle cx="12" cy="12" r="3.6" />
+      <circle cx="16.8" cy="7.2" r=".9" fill="currentColor" stroke="none" />
+    </>
+  ),
+  tiktok: (
+    <path
+      d="M16 4c.3 2.2 1.7 3.8 4 4v3.2c-1.5 0-2.9-.5-4-1.3V15a6 6 0 1 1-6-6v3.3a2.8 2.8 0 1 0 2.8 2.7V4z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
+  linkedin: (
+    <path
+      d="M4 9h4v11H4zM6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v1.6c.6-1 1.8-1.9 3.5-1.9 3 0 3.5 2 3.5 4.6V20h-4v-5.8c0-1.3 0-2.6-1.6-2.6S14 13 14 14.2V20h-4z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
+  drive: (
+    <path
+      d="M8.5 3h7l6.200 10.700h-7zM8.500 3 2.300 13.700l3.500 6L12 9zM5.800 19.700h12.400l3.500-6H9.300z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
+  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  image: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2.500" />
+      <circle cx="9" cy="10.500" r="1.600" />
+      <path d="m4 17 5-4.500 4 3.500 3-2.500 4 3.500" />
+    </>
+  ),
+  play: <path d="M8 5.500v13l11-6.500z" fill="currentColor" stroke="none" />,
+};
+export default function Icon({ n, className = "h-5 w-5" }) {
+  const custom = useCustomIcons()[n];
+  if (custom) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return (
+      <img
+        src={custom}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className={`${className} object-contain`}
+      />
+    );
+  }
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      {P[n] || P.image}
+    </svg>
+  );
+}
+
+
+===== src\components\IconProvider.js =====
+
+"use client";
+import { createContext, useContext } from "react";
+
+const Ctx = createContext({});
+export const useCustomIcons = () => useContext(Ctx);
+
+export default function IconProvider({ map, children }) {
+  return <Ctx.Provider value={map || {}}>{children}</Ctx.Provider>;
+}
+
+===== src\components\SocialIcon.js =====
+
+const P = {
+  facebook: <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="currentColor" stroke="none" />,
+  instagram: <><rect x="4" y="4" width="16" height="16" rx="5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.8" cy="7.2" r=".9" fill="currentColor" stroke="none" /></>,
+  tiktok: <path d="M16 4c.3 2.2 1.7 3.8 4 4v3.2c-1.5 0-2.9-.5-4-1.3V15a6 6 0 1 1-6-6v3.3a2.8 2.8 0 1 0 2.8 2.7V4z" fill="currentColor" stroke="none" />,
+  youtube: <><rect x="3" y="6" width="18" height="12" rx="4" /><path d="M10.5 9.5v5l4.2-2.5z" fill="currentColor" stroke="none" /></>,
+  x: <path d="M5 4l14 16M19 4L5 20" />,
+  linkedin: <path d="M4 9h4v11H4zM6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v1.6c.6-1 1.8-1.9 3.5-1.9 3 0 3.5 2 3.5 4.6V20h-4v-5.8c0-1.3 0-2.6-1.6-2.6S14 13 14 14.2V20h-4z" fill="currentColor" stroke="none" />,
+  snapchat: <path d="M12 3.5c2.6 0 4.2 1.9 4.2 4.4v2.3c.4.4 1.2.5 1.9.8-.2.9-1 1-1.8 1.2.4 1.1 1.4 2 2.6 2.4-.3.7-1.2.9-2 1-.2.4-.4.9-.9.9-.6 0-1.2-.3-2.1-.3s-1.4.9-2.9.9-2-.9-2.9-.9-1.5.3-2.1.3c-.5 0-.7-.5-.9-.9-.8-.1-1.7-.3-2-1 1.2-.4 2.2-1.3 2.6-2.4-.8-.2-1.6-.3-1.8-1.2.7-.3 1.5-.4 1.9-.8V7.9c0-2.5 1.600-4.4 4.200-4.400z" />,
+  link: <path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M14 10a4 4 0 0 0-5.6 0l-3 3A4 4 0 0 0 11 18.600l1-1" />,
+};
+export default function SocialIcon({ n, image, className = "h-5 w-5" }) {
+  if (image) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={image} alt="" aria-hidden="true" decoding="async" className={`${className} object-contain`} />;
+  }
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>{P[n] || P.link}</svg>;
+}
+
+===== src\components\LogoRow.js =====
+
+import Image from "next/image";
+import { exists } from "@/lib/assets";
+
+const ICONS = {
+  briefcase: <><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18" /></>,
+  users: <><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5" /><path d="M16 5.8a3 3 0 0 1 0 5.4M17.5 14.3c1.7.5 2.7 2 3 4.7" /></>,
+};
+
+// *word* in the title becomes italic
+const fancy = (s) => String(s || "").split("*").map((p, i) => (i % 2 ? <em key={i} className="font-semibold">{p}</em> : p));
+
+// how many logos are visible per screen: base 3 · sm 4 · md 6 · lg 8
+const CAPS = [3, 4, 6, 8];
+const showCls = (i) => (i < 3 ? "" : i < 4 ? "hidden sm:grid" : i < 6 ? "hidden md:grid" : "hidden lg:grid");
+const badgeCls = ["grid sm:hidden", "hidden sm:grid md:hidden", "hidden md:grid lg:hidden", "hidden lg:grid"];
+
+const SIZE = "h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12";
+
+function Logo({ b, cls = "", px, named, ring }) {
+  return (
+    <span className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-white ${ring ? "ring-2 ring-[#f4eadb]" : ""} ${cls}`}>
+      {exists(b.logo)
+        ? <Image src={b.logo} alt={named ? b.name : ""} fill sizes={`${px}px`} className="object-contain p-1" />
+        : <span className="text-[11px] font-bold text-brown/60">{(b.name || "?").trim().charAt(0).toUpperCase()}</span>}
+    </span>
+  );
+}
+
+export default function LogoRow({ data, icon = "briefcase" }) {
+  const items = data?.items || [];
+  if (!items.length) return null;
+  const n = items.length;
+  const top = items.slice(0, CAPS[CAPS.length - 1]);
+  return (
+    <details className="group mx-auto max-w-[760px] lg:max-w-[900px]">
+      <summary
+        aria-label={String(data.label || "").replace(/\*/g, "")}
+        className="flex cursor-pointer list-none items-center gap-2.5 py-4 sm:gap-3 [&::-webkit-details-marker]:hidden"
+      >
+        <span className="relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#ecdfc8] text-brown">
+          {data.iconImage && exists(data.iconImage)
+            ? <Image src={data.iconImage} alt="" fill sizes="36px" className="object-contain p-1.5" />
+            : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[icon]}</svg>}
+        </span>
+        <span className="h-9 w-px shrink-0 bg-brown/15" aria-hidden="true" />
+        <span className="min-w-0 max-w-[46%] font-serif text-[13px] font-bold leading-[1.2] text-brown sm:max-w-none sm:text-[16px] lg:text-[19px]">{fancy(data.label)}</span>
+        <span className="flex shrink-0 items-center -space-x-2.5 sm:-space-x-2">
+          {top.map((b, i) => <Logo key={i} b={b} cls={`${SIZE} ${showCls(i)}`} px={48} ring />)}
+          {CAPS.map((cap, k) => n - cap > 0 && (
+            <span key={k} className={`${badgeCls[k]} ${SIZE} shrink-0 place-items-center rounded-full border border-line bg-white text-[11px] font-semibold text-brown ring-2 ring-[#f4eadb] sm:text-[12px]`}>+{n - cap}</span>
+          ))}
+        </span>
+        <svg className="ms-auto shrink-0 text-brown transition-transform duration-300 group-open:rotate-90" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+      </summary>
+      <ul className="grid grid-cols-4 gap-x-2 gap-y-4 pb-5 pt-1 sm:grid-cols-6 lg:grid-cols-8">
+        {items.map((b, i) => (
+          <li key={i} className="flex flex-col items-center gap-1.5 text-center">
+            <Logo b={b} cls="h-14 w-14" px={56} named />
+            <span className="break-words text-[11px] leading-tight text-brown/80">{b.name}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+===== src\components\Brands.js =====
+
+import LogoRow from "./LogoRow";
+
+export default function Brands({ c }) {
+  const { BRANDS } = c;
+  if (!BRANDS?.items?.length) return null;
+  return (
+    <section id="brands" aria-label="Brands" className="scl-t relative bg-[#f4eadb] pb-1 pt-9 lg:[--scl-top:theme(colors.deep)]">
+      <div className="wrap">
+        <LogoRow data={BRANDS} icon="briefcase" />
+      </div>
+    </section>
+  );
+}
+
+===== src\components\Companies.js =====
+
+import LogoRow from "./LogoRow";
+
+const Star = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" className="text-gold" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.7 4.9 2.6 8.3 8.5 10.5-5.9 2.2-7.8 5.6-8.5 10.5C11.3 17.6 9.4 14.2 3.5 12 9.4 9.8 11.3 6.4 12 1.5z" /></svg>
+);
+
+const Divider = () => (
+  <div className="mx-auto flex max-w-[760px] items-center gap-3 lg:max-w-[900px]" aria-hidden="true">
+    <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/50" />
+    <Star />
+    <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/50" />
+  </div>
+);
+
+export default function Companies({ c }) {
+  const groups = (c.COMPANIES?.groups || []).filter((g) => g?.items?.length);
+  if (!groups.length) return null;
+  return (
+    <section id="companies" aria-label="Companies" className="scl-b relative bg-[#f4eadb] pb-12 pt-1">
+      <div className="wrap">
+        {groups.map((g, i) => (
+          <div key={i}>
+            {i === 0 && <Divider />}
+            <LogoRow data={g} icon="users" />
+            {i < groups.length - 1 && <Divider />}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+===== src\components\Hero.js =====
+
+import { getContent } from "@/lib/content";
+import IconProvider from "@/components/IconProvider";
+import Nav from "@/components/Nav";
+import Hero from "@/components/Hero";
+import Brands from "@/components/Brands";
+import Companies from "@/components/Companies";
+import About from "@/components/About";
+import Certificates from "@/components/Certificates";
+import WorkSection from "@/components/WorkSection";
+import Services from "@/components/Services";
+import Path from "@/components/Path";
+import Proof from "@/components/Proof";
+import Strategy from "@/components/Strategy";
+import Writing from "@/components/Writing";
+import Process from "@/components/Process";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+import Robot from "@/components/Robot";
+import WhatsAppFab from "@/components/WhatsAppFab";
+
+const MAP = { hero: Hero, brands: Brands, companies: Companies, about: About, certs: Certificates, work: WorkSection, services: Services, path: Path, proof: Proof, strategy: Strategy, writing: Writing, process: Process, contact: Contact };
+
+export default async function Page() {
+  const c = await getContent();
+  return (
+    <IconProvider map={c.ICONS}>
+      <Nav c={c} />
+      <main>{c.SECTIONS.filter((s) => s.on && MAP[s.id]).map((s) => { const C = MAP[s.id]; return <C key={s.id} c={c} />; })}</main>
+      <Footer c={c} />
+      {/* <WhatsAppFab c={c} /> */}
+      <Robot c={c} />
+    </IconProvider>
+  );
+}
+
+===== src\components\Contact.js =====
+
+import { wa } from "@/lib/utils";
+import Icon from "./Icon";
+import SocialIcon from "./SocialIcon";
+
+export default function Contact({ c }) {
+  const { CTA, CONTACT, SOCIALS } = c;
+  return (
+    <section
+      id="contact"
+      aria-labelledby="cta-h"
+      className="cv zzt zzt-cream bg-brown pb-6 pt-16 text-center text-cream"
+    >
+      <div className="wrap lg:max-w-[640px]">
+        <p className="eyebrow rv !text-gold">{CTA.eyebrow}</p>
+        <h2 id="cta-h" className="h2 rv !mt-4 !text-cream">
+          {CTA.title}
+        </h2>
+        <p className="rv mx-auto mt-3.5 max-w-[340px] text-[15.5px] leading-[1.5] text-cream/90">
+          {CTA.text}
+        </p>
+        <a
+          href={wa(CONTACT)}
+          rel="noopener"
+          className="btn btn-clay mt-6 !h-[52px] w-full"
+        >
+          <Icon n="whatsapp" className="h-5 w-5" />
+          {CTA.whatsapp}
+        </a>
+        <ul className="mt-5 flex justify-center gap-4">
+          {CONTACT.email && (
+            <li>
+              <a
+                href={`mailto:${CONTACT.email}`}
+                aria-label="Email"
+                className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/15 transition duration-300 hover:-translate-y-0.5 hover:bg-white/25"
+              >
+                <Icon n="mail" className="h-[19px] w-[19px]" />
+              </a>
+            </li>
+          )}
+          {SOCIALS.filter((x) => x.url).map((x) => (
+            <li key={x.label + x.url}>
+              <a
+                href={x.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={x.label}
+                className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/15 transition duration-300 hover:-translate-y-0.5 hover:bg-white/25"
+              >
+                <SocialIcon n={x.icon} image={x.iconImage} className="h-[19px] w-[19px]" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a
+          href={CONTACT.drive}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-cream mt-5 !h-[52px] w-full"
+        >
+          <Icon n="drive" className="h-5 w-5" />
+          {CTA.drive}
+        </a>
+      </div>
+    </section>
+  );
+}
+
+
+===== src\components\Nav.js =====
+
+"use client";
+import { useState } from "react";
+import Icon from "./Icon";
+
+export default function Nav({ c }) {
+  const { SITE, NAV } = c;
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="site-head fixed inset-x-0 top-0 z-50 text-cream backdrop-blur-md">
+      <div className="wrap flex h-[72px] items-center justify-between">
+        <a href="#top" className="min-w-0 leading-none" aria-label={SITE.name}>
+          <span className="block font-serif text-[24px] tracking-[-.01em]">{SITE.name}</span>
+          <span className="mt-1 block truncate text-[12.5px] text-cream/90 xl:hidden">{SITE.role}</span>
+        </a>
+        <nav aria-label="Main" className="hidden items-center gap-6 xl:flex">
+          {NAV.map((n) => <a key={n.href} href={n.href} className="text-[14px] font-medium text-cream/85 transition-colors hover:text-gold">{n.label}</a>)}
+        </nav>
+        <a href="#contact" className="hidden h-10 items-center rounded-full bg-white px-6 text-[14.5px] font-semibold text-deep transition hover:bg-gold xl:inline-flex">Contact me</a>
+        <button type="button" aria-expanded={open} aria-controls="menu" aria-label="Menu" onClick={() => setOpen(!open)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/25 bg-white/15 transition active:scale-90 xl:hidden"><Icon n={open ? "close" : "menu"} /></button>
+      </div>
+      <div id="menu" className={`absolute inset-x-0 top-full grid overflow-hidden bg-brown/97 transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.16,1,.3,1)] xl:hidden ${open ? "grid-rows-[1fr] shadow-[0_24px_40px_-20px_rgba(0,0,0,.6)]" : "grid-rows-[0fr]"}`}>
+        <div className="min-h-0">
+          <nav aria-label="Mobile" className="wrap flex flex-col pb-3">
+            {NAV.map((n, i) => (
+              <a key={n.href} href={n.href} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} style={{ transitionDelay: open ? `${i * 40}ms` : "0ms" }} className={`border-t border-white/10 py-3.5 text-[17px] font-medium transition duration-500 ${open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"}`}>{n.label}</a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+
+===== src\components\Robot.js =====
+
+"use client";
+import { useEffect, useState } from "react";
+import Icon from "./Icon";
+
+// Small helper robot: greets the visitor, opens a quick "jump to section" popup.
+// R.image = optional picture (from the dashboard) shown instead of the drawn robot.
+export default function Robot({ c }) {
+  const R = c.ROBOT;
+  const [open, setOpen] = useState(false);
+  const [broken, setBroken] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [open]);
+  useEffect(() => { setBroken(false); }, [R?.image]);
+  if (!R || !R.items?.length) return null;
+  const photo = R.image && !broken ? R.image : "";
+  return (
+    <>
+      {open && <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="fixed inset-0 z-40 cursor-default bg-brown/25" />}
+      {open && (
+        <div role="dialog" aria-label={R.title} className="bot-pop fixed bottom-[92px] right-4 z-50 w-[min(92vw,340px)] rounded-[26px] border border-line bg-cream p-4 shadow-card">
+          <div className="flex items-start justify-between gap-3">
+            <p className="font-serif text-[21px] leading-[1.15] text-brown">{R.title}</p>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-brown shadow-soft"><Icon n="close" className="h-4 w-4" /></button>
+          </div>
+          <ul className="mt-3 grid gap-2">
+            {R.items.map((it) => (
+              <li key={it.label + it.href}>
+                <a href={it.href} onClick={() => setOpen(false)} className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-white px-4 py-3 transition hover:border-clay">
+                  <span><span className="block text-[15.5px] font-semibold text-brown">{it.label}</span>{it.text && <span className="block text-[13px] leading-[1.35] text-ink/70">{it.text}</span>}</span>
+                  <Icon n="arrow" className="h-[18px] w-[18px] shrink-0 text-wine" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div className="fixed bottom-5 right-4 z-50 flex items-end gap-2">
+        {!open && R.bubble && (
+          <div aria-hidden="true" className="bot-bubble relative mb-6 max-w-[210px] rounded-2xl rounded-br-sm bg-white px-3.5 py-2.5 text-[13.5px] leading-[1.35] text-brown shadow-card">
+            <b className="block font-semibold">{R.bubble}</b>
+            {R.hint && <span className="font-hand text-[18px] leading-none text-clay">{R.hint}</span>}
+          </div>
+        )}
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={R.title} className="bot grid h-16 w-16 place-items-center overflow-hidden rounded-full border-2 border-cream bg-sand shadow-card transition hover:scale-105 active:scale-95">
+          {photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={photo} alt="" width="64" height="64" decoding="async" onError={() => setBroken(true)} className="h-full w-full object-cover" />
+          ) : (
+            <svg viewBox="0 0 64 64" className="h-[52px] w-[52px]" aria-hidden="true">
+              <path d="M12 60c0-9 8-14 20-14s20 5 20 14z" fill="#8c2a3b" />
+              <path d="M12 34c-2-17 8-25 20-25s22 8 20 25c-1 10 1 16 4 20-8 2-14-1-16-6H24c-2 5-8 8-16 6 3-4 5-10 4-20z" fill="#3a2216" />
+              <rect x="27" y="40" width="10" height="9" rx="4" fill="#e7b48c" />
+              <ellipse cx="32" cy="31" rx="15" ry="17" fill="#f2c7a3" />
+              <path d="M16 29c1-12 9-17 17-16 8 0 14 5 15 16-5-3-9-8-12-11-3 5-9 9-20 11z" fill="#3a2216" />
+              <path d="M17 19c4-6 10-8 15-8" fill="none" stroke="#d4a84c" strokeWidth="2.6" strokeLinecap="round" />
+              <g className="bot-eyes"><ellipse cx="25.500" cy="32" rx="2" ry="2.600" fill="#2a1710" /><ellipse cx="38.500" cy="32" rx="2" ry="2.600" fill="#2a1710" /></g>
+              <path d="M22.500 28.500q3-2.200 6 0M35.500 28.500q3-2.200 6 0" fill="none" stroke="#2a1710" strokeWidth="1.400" strokeLinecap="round" />
+              <ellipse cx="21" cy="37.500" rx="3" ry="2" fill="#f0968a" opacity=".55" /><ellipse cx="43" cy="37.500" rx="3" ry="2" fill="#f0968a" opacity=".55" />
+              <path d="M27.500 40.500q4.500 4 9 0" fill="none" stroke="#a8433f" strokeWidth="1.800" strokeLinecap="round" />
+            </svg>
+          )}
+        </button>
+      </div>
+    </>
+  );
+}
+
+===== src\components\Work.js =====
+
+"use client";
+import { useRef, useState } from "react";
+import Icon from "./Icon";
+
+// `covers` = {id: server-rendered <Img/>} so next/image stays on the server.
+const ratioOf = (v) => {
+  const m = /^\s*(\d+(?:\.\d+)?)\s*[:x×/]\s*(\d+(?:\.\d+)?)\s*$/.exec(v || "");
+  if (!m) return "16 / 10";
+  const r = m[1] / m[2];
+  return r > 0.3 && r < 3.5 ? `${m[1]} / ${m[2]}` : "16 / 10";
+};
+
+const chip = (on) =>
+  `h-[42px] shrink-0 rounded-full border px-[18px] text-[15px] font-medium transition duration-300 active:scale-95 ${on ? "border-brown bg-brown text-cream" : "border-line bg-white text-brown hover:-translate-y-0.5"}`;
+const chip2 = (on) =>
+  `h-9 shrink-0 rounded-full border px-4 text-[13.5px] font-medium transition duration-300 active:scale-95 ${on ? "border-clay bg-clay text-cream" : "border-line bg-white/70 text-brown hover:-translate-y-0.5"}`;
+
+const AI = {
+  target: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 12l7-7M17 5h2v2" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="m12 3 9 5-9 5-9-5 9-5z" />
+      <path d="m3 13 9 5 9-5" />
+    </>
+  ),
+  users: (
+    <>
+      <circle cx="9" cy="8.5" r="3" />
+      <path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5" />
+      <path d="M16 5.8a3 3 0 0 1 0 5.4M17.5 14.3c1.7.5 2.7 2 3 4.7" />
+    </>
+  ),
+  bulb: (
+    <>
+      <path d="M9 18h6M10 21h4" />
+      <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" />
+    </>
+  ),
+  chess: (
+    <>
+      <circle cx="12" cy="7" r="3" />
+      <path d="M9 21h6M10 11c0 3-2 4-2 7h8c0-3-2-4-2-7" />
+    </>
+  ),
+  clapper: (
+    <>
+      <rect x="3" y="9" width="18" height="11" rx="2" />
+      <path d="M3 9l2-5 4 1-2 4M9 5l4 1-2 4M13 6l4 1-2 4" />
+    </>
+  ),
+  person: (
+    <>
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M5 20c.7-4 3.5-6 7-6s6.3 2 7 6" />
+    </>
+  ),
+  monitor: (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8M12 16v4" />
+    </>
+  ),
+  chart: <path d="M5 20v-6M11 20V6M17 20v-9M3 20h18" />,
+};
+
+function Rows({ rows }) {
+  return (
+    <ul className="mt-5 divide-y divide-brown/10 border-t border-brown/10">
+      {rows.map((r, i) => {
+        const lines = String(r.value || "")
+          .split(/\r?\n/)
+          .map((x) => x.trim())
+          .filter(Boolean);
+        return (
+          <li key={i} className="flex items-center gap-3 py-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#ecdfc8] text-brown">
+              {r.iconImage ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={r.iconImage}
+                  alt=""
+                  width="24"
+                  height="24"
+                  className="h-6 w-6 object-contain"
+                />
+              ) : (
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  {AI[r.icon] || AI.target}
+                </svg>
+              )}
+            </span>
+            <span className="w-[96px] shrink-0 break-words border-e border-brown/15 pe-3 font-mono text-[11px] uppercase leading-[1.35] tracking-[.06em] text-wine sm:w-[150px] sm:text-[12px]">
+              {r.label}
+            </span>
+            {lines.length > 1 ? (
+              <ul className="min-w-0 flex-1 space-y-1">
+                {lines.map((l, k) => (
+                  <li
+                    key={k}
+                    className="flex gap-2 text-[12.5px] leading-[1.35] text-ink/90 sm:text-[14px]"
+                  >
+                    <span className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                    {l}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="min-w-0 flex-1 text-[12.5px] leading-[1.4] text-ink/90 sm:text-[14px]">
+                {lines[0]}
+              </p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export default function Work({ covers, data: WORK }) {
+  const [f, setF] = useState("all");
+  const [sf, setSf] = useState("all");
+  const [sel, setSel] = useState(null);
+  const [about, setAbout] = useState(false);
+  const step = WORK.initial || 6;
+  const [n, setN] = useState(step);
+  const dlg = useRef(null);
+
+  const mains = WORK.filters.filter((t) => t.id !== "all");
+  const subs = (mains.find((t) => t.id === f)?.subs || []).filter((s) => s.id);
+  const all = WORK.items.filter(
+    (w) => (f === "all" || w.cat === f) && (sf === "all" || w.sub === sf),
+  );
+  const list = all.slice(0, n);
+  const pickMain = (id) => {
+    setF(id);
+    setSf("all");
+    setN(step);
+  };
+  const pickSub = (id) => {
+    setSf(id);
+    setN(step);
+  };
+  const open = (w) => {
+    setSel(w);
+    setAbout(false);
+    requestAnimationFrame(() => dlg.current?.showModal());
+  };
+  const close = () => {
+    dlg.current?.close();
+    setSel(null);
+    setAbout(false);
+  };
+  const rows = (sel?.details || []).filter((d) => d.label || d.value);
+  const showAbout = about && rows.length > 0;
+
+  return (
+    <>
+      <div
+        role="tablist"
+        aria-label="Filter work"
+        className="no-scrollbar -mx-5 mt-4 flex gap-2.5 overflow-x-auto px-5 sm:mx-0 sm:px-0"
+      >
+        {[{ id: "all", label: WORK.allLabel || "All" }, ...mains].map((t) => (
+          <button
+            key={t.id}
+            role="tab"
+            aria-selected={f === t.id}
+            onClick={() => pickMain(t.id)}
+            className={chip(f === t.id)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {subs.length > 0 && (
+        <div
+          key={f}
+          role="tablist"
+          aria-label="Filter sub category"
+          className="pop no-scrollbar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0"
+        >
+          {[{ id: "all", label: WORK.allLabel || "All" }, ...subs].map((t) => (
+            <button
+              key={t.id}
+              role="tab"
+              aria-selected={sf === t.id}
+              onClick={() => pickSub(t.id)}
+              className={chip2(sf === t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <ul
+        key={`${f}-${sf}`}
+        className="mt-5 columns-1 gap-4 sm:columns-2 lg:columns-3 lg:gap-5"
+      >
+        {list.map((w, i) => (
+          <li
+            key={w.id}
+            className="pop mb-4 break-inside-avoid lg:mb-5"
+            style={{ "--i": i % 4 }}
+          >
+            <button
+              type="button"
+              onClick={() => open(w)}
+              aria-label={`Preview: ${w.title}`}
+              className="group block w-full overflow-hidden rounded-[20px] bg-white text-left shadow-card transition duration-500 hover:-translate-y-1"
+            >
+              <span
+                className="relative block overflow-hidden bg-cream"
+                style={{ aspectRatio: ratioOf(w.ratio) }}
+              >
+                <span className="absolute inset-0 transition duration-700 group-hover:scale-105">
+                  {covers[w.id]}
+                </span>
+                {w.type === "video" && w.video && (
+                  <span className="absolute bottom-2.5 right-2.5 grid h-9 w-9 place-items-center rounded-full bg-cream/95 text-brown shadow-soft">
+                    <Icon n="play" className="h-4 w-4" />
+                  </span>
+                )}
+              </span>
+              {(w.label || w.title || w.text) && (
+                <span className="block px-[15px] pb-[18px] pt-[15px]">
+                  {w.label && (
+                    <span className="block font-mono text-[11.5px] uppercase tracking-[.08em] text-wine">
+                      {w.label}
+                    </span>
+                  )}
+                  {w.title && (
+                    <span
+                      className={`${w.label ? "mt-2 " : ""}block font-serif text-[18.5px] leading-[1.2] text-brown`}
+                    >
+                      {w.title}
+                    </span>
+                  )}
+                  {w.text && (
+                    <span className="mt-2 block text-[14.5px] leading-[1.45] text-ink/85">
+                      {w.text}
+                    </span>
+                  )}
+                </span>
+              )}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {all.length > step && (
+        <div className="mt-6 text-center">
+          <button
+            type="button"
+            onClick={() => setN(n >= all.length ? step : n + step)}
+            className="btn btn-clay !h-11 !px-8"
+          >
+            {n >= all.length
+              ? WORK.less || "Show less"
+              : WORK.more || "Show more"}
+          </button>
+        </div>
+      )}
+
+      <dialog
+        ref={dlg}
+        onClose={() => {
+          setSel(null);
+          setAbout(false);
+        }}
+        onClick={(e) => e.target === dlg.current && close()}
+        aria-label={
+          showAbout ? WORK.aboutTitle || "About" : sel?.title || "Preview"
+        }
+        className={`dlg m-auto max-h-[92vh] overflow-y-auto overflow-x-hidden rounded-3xl p-0 text-brown ${showAbout ? "w-[min(94vw,760px)] bg-cream" : "w-[min(92vw,440px)] bg-white"}`}
+      >
+        {sel && !showAbout && (
+          <div>
+            <div
+              className="relative max-h-[68vh] w-full bg-cream"
+              style={{ aspectRatio: ratioOf(sel.ratio) }}
+            >
+              {sel.type === "video" && sel.video ? (
+                <video
+                  src={sel.video}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="absolute inset-0 h-full w-full bg-black object-contain"
+                />
+              ) : (
+                covers[sel.id]
+              )}
+              <button
+                type="button"
+                onClick={close}
+                aria-label="Close"
+                className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-cream/95 text-brown shadow-soft"
+              >
+                <Icon n="close" />
+              </button>
+            </div>
+            {(sel.label ||
+              sel.title ||
+              sel.text ||
+              sel.href ||
+              rows.length > 0) && (
+              <div className="p-5">
+                {sel.label && (
+                  <p className="font-mono text-[12px] uppercase tracking-[.08em] text-wine">
+                    {sel.label}
+                  </p>
+                )}
+                {sel.title && (
+                  <p
+                    className={`${sel.label ? "mt-2 " : ""}font-serif text-[24px] leading-[1.15]`}
+                  >
+                    {sel.title}
+                  </p>
+                )}
+                {sel.text && (
+                  <p className="mt-2 text-[15px] leading-[1.5] text-ink/85">
+                    {sel.text}
+                  </p>
+                )}
+                {sel.href && (
+                  <a
+                    href={sel.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-clay mt-4 w-full"
+                  >
+                    Open <Icon n="arrow" className="h-[18px] w-[18px]" />
+                  </a>
+                )}
+                {rows.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setAbout(true)}
+                    className={`btn w-full border-[1.5px] border-clay/70 bg-cream text-brown hover:bg-white ${sel.href ? "mt-3" : "mt-4"}`}
+                  >
+                    {WORK.aboutBtn || "About"}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {sel && showAbout && (
+          <div className="p-5 sm:p-7">
+            <header className="relative text-center">
+              <div
+                className="flex items-center justify-center gap-3 px-10"
+                aria-hidden={!WORK.aboutEyebrow}
+              >
+                <span className="h-px flex-1 bg-gold/60" />
+                {WORK.aboutEyebrow && (
+                  <span className="font-mono text-[11px] uppercase tracking-[.1em] text-wine sm:text-[12px]">
+                    {WORK.aboutEyebrow}
+                  </span>
+                )}
+                <span className="h-px flex-1 bg-gold/60" />
+              </div>
+              <h3 className="mt-2 font-serif text-[28px] leading-[1.1] text-brown sm:text-[34px]">
+                {WORK.aboutTitle || "About"}
+              </h3>
+              <svg
+                className="mx-auto mt-1"
+                width="110"
+                height="10"
+                viewBox="0 0 150 12"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 8c12-8 22-8 36 0s24 8 36 0 24-8 36 0 24 8 38 0"
+                  stroke="#d4a84c"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <button
+                type="button"
+                onClick={close}
+                aria-label="Close"
+                className="absolute right-0 top-0 grid h-9 w-9 place-items-center rounded-full bg-white text-brown shadow-soft"
+              >
+                <Icon n="close" />
+              </button>
+            </header>
+
+            <div className="mt-6 grid grid-cols-[42%_1fr] items-center gap-3 sm:grid-cols-[230px_1fr] sm:gap-6">
+              <div
+                className="relative w-full overflow-hidden rounded-xl bg-white shadow-soft"
+                style={{ aspectRatio: ratioOf(sel.ratio) }}
+              >
+                {covers[sel.id]}
+              </div>
+              <div className="min-w-0">
+                {sel.label && (
+                  <p className="font-mono text-[11px] uppercase tracking-[.08em] text-wine sm:text-[12px]">
+                    {sel.label}
+                  </p>
+                )}
+                {sel.title && (
+                  <p className="mt-1 font-serif text-[19px] leading-[1.2] sm:text-[24px]">
+                    {sel.title}
+                  </p>
+                )}
+                {sel.text && (
+                  <p className="mt-1.5 text-[12.5px] leading-[1.45] text-ink/85 sm:text-[14.5px]">
+                    {sel.text}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <Rows rows={rows} />
+          </div>
+        )}
+      </dialog>
+    </>
+  );
+}
+
+
+===== src\components\Certificates.js =====
+
+import Image from "next/image";
+import { exists } from "@/lib/assets";
+
+const Star = ({ className = "" }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor"><path d="M12 1.5c.7 4.9 2.6 8.3 8.5 10.5-5.9 2.2-7.8 5.6-8.5 10.5C11.3 17.6 9.4 14.2 3.5 12 9.4 9.8 11.3 6.4 12 1.5z" /></svg>
+);
+
+export default function Certificates({ c }) {
+  const { CERTS } = c;
+  const items = (CERTS?.items || []).filter((x) => x.image);
+  if (!items.length) return null;
+  return (
+    <section id="certs" aria-label={CERTS.title} className="cv bg-cream py-14 sm:py-20">
+      <div className="wrap">
+        <header className="rv text-center">
+          {CERTS.eyebrow && <p className="eyebrow">{CERTS.eyebrow}</p>}
+          <h2 className="h2">{CERTS.title}</h2>
+          <svg className="squig mx-auto mt-2" width="150" height="12" viewBox="0 0 150 12" fill="none" aria-hidden="true">
+            <path d="M2 8c12-8 22-8 36 0s24 8 36 0 24-8 36 0 24 8 38 0" stroke="#d4a84c" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
+          {CERTS.text && <p className="mx-auto mt-4 max-w-[460px] text-[16px] leading-[1.5] text-ink/80 sm:text-[18px]">{CERTS.text}</p>}
+        </header>
+
+        <div className="mx-auto mt-10 grid max-w-[820px] gap-14">
+          {items.map((it, i) => (
+            <article key={i} className="rv">
+              <div className="relative rounded-[22px] border border-gold/40 bg-white/55 p-2.5 shadow-soft sm:p-4">
+                <span className="absolute -top-3 left-1/2 z-10 grid h-9 w-9 -translate-x-1/2 place-items-center rounded-b-xl rounded-t-md bg-gold text-cream shadow-md sm:h-10 sm:w-10" aria-hidden="true">
+                  <Star className="h-4 w-4" />
+                </span>
+                <div className="relative overflow-hidden rounded-[14px] bg-[#f4ede2]">
+                  {exists(it.image)
+                    ? <Image src={it.image} alt={it.alt || CERTS.title} width={1400} height={1000} sizes="(min-width:860px) 780px, 92vw" className="h-auto w-full" />
+                    : <div className="grid aspect-[7/5] place-items-center text-[13px] text-brown/60">{it.alt || "Certificate"}</div>}
+                </div>
+              </div>
+
+              <div className="mt-8 flex items-center justify-center gap-3" aria-hidden="true">
+                <span className="h-px w-16 bg-gold/70 sm:w-28" />
+                <Star className="h-4 w-4 text-gold" />
+                <span className="h-px w-16 bg-gold/70 sm:w-28" />
+              </div>
+
+              {it.href && (
+                <div className="mt-6 flex justify-center">
+                  <a
+                    href={it.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center justify-center gap-3 rounded-full border-[1.5px] border-clay/70 bg-cream px-8 text-[16px] font-semibold text-brown transition duration-300 hover:-translate-y-0.5 hover:bg-white active:scale-[.97]"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+                    {CERTS.button || "View Certificate"}
+                  </a>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+===== src\app\page.js =====
+
+import { getContent } from "@/lib/content";
+import Nav from "@/components/Nav";
+import Hero from "@/components/Hero";
+import Brands from "@/components/Brands";
+import Companies from "@/components/Companies";
+import About from "@/components/About";
+import WorkSection from "@/components/WorkSection";
+import Services from "@/components/Services";
+import Path from "@/components/Path";
+import Proof from "@/components/Proof";
+import Strategy from "@/components/Strategy";
+import Writing from "@/components/Writing";
+import Process from "@/components/Process";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+import Robot from "@/components/Robot";
+import WhatsAppFab from "@/components/WhatsAppFab";
+import Certificates from "@/components/Certificates";
+
+const MAP = { hero: Hero, brands: Brands, companies: Companies, about: About, certs: Certificates, work: WorkSection, services: Services, path: Path, proof: Proof, strategy: Strategy, writing: Writing, process: Process, contact: Contact };
+
+export default async function Page() {
+  const c = await getContent();
+  return (
+    <>
+      <Nav c={c} />
+      <main>{c.SECTIONS.filter((s) => s.on && MAP[s.id]).map((s) => { const C = MAP[s.id]; return <C key={s.id} c={c} />; })}</main>
+      <Footer c={c} />
+      {/* <WhatsAppFab c={c} /> */}
+      <Robot c={c} />
+    </>
+  );
+}
+
+
+===== src\app\layout.js =====
+
+import localFont from "next/font/local";
+import "./globals.css";
+import { DEFAULTS } from "@/data/site";
+import { getContent } from "@/lib/content";
+import { buildMetadata, buildJsonLd } from "./seo";
+
+const sans = localFont({ src: "../fonts/sans.woff2", weight: "100 1000", variable: "--f-sans", display: "swap", adjustFontFallback: false });
+const serif = localFont({ src: "../fonts/serif.woff2", weight: "400", variable: "--f-serif", display: "swap", adjustFontFallback: false });
+const mono = localFont({ src: "../fonts/mono.woff2", weight: "400", variable: "--f-mono", display: "swap", preload: false, adjustFontFallback: false });
+const hand = localFont({ src: "../fonts/hand.woff2", weight: "400 700", variable: "--f-hand", display: "swap", preload: false, adjustFontFallback: false });
+
+export async function generateMetadata() { return buildMetadata(await getContent()); }
+export const viewport = { themeColor: DEFAULTS.SITE.themeColor, width: "device-width", initialScale: 1 };
+
+export default async function RootLayout({ children }) {
+  const c = await getContent();
+  const { SITE } = c;
+  return (
+    <html lang={SITE.lang} dir={SITE.dir} className={`${sans.variable} ${serif.variable} ${mono.variable} ${hand.variable}`}>
+      <body className="font-sans antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(c)) }} />
+        {children}
+      </body>
+    </html>
+  );
+}
+
+
+===== src\data\site.js =====
+
+/* ==========================================================================
+   SINGLE SOURCE OF TRUTH
+   Every text, link, number, image path and section toggle of the website lives here.
+   The future dashboard only needs to read/write this one object.
+   Images: put the files in /public/images (paths below). A missing image shows a clean placeholder.
+   ========================================================================== */
+
+export const SITE = {
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://your-domain.com",
+  lang: "en",
+  dir: "ltr",
+  locale: "en_US",
+  name: "Mariam Nagy",
+  role: "Content Manager & Content Strategist",
+  title: "Mariam Nagy | Content Manager & Content Strategist",
+  description:
+    "Mariam Nagy is a Content Manager and Content Strategist who turns ideas into content with a purpose: content strategy, campaigns, scripts, copywriting and creative direction for brands.",
+  keywords: [
+    "content strategist",
+    "content manager",
+    "content strategy",
+    "social media content",
+    "scriptwriting",
+    "copywriting",
+    "content calendar",
+    "campaign development",
+    "Mariam Nagy",
+  ],
+  themeColor: "#5b3a24",
+  ogImage: "/og.jpg",
+  copyright: "© 2026 Mariam Nagy",
+};
+
+export const CONTACT = {
+  whatsapp: "https://wa.me/mariiam.nagy", // WhatsApp link
+  email: "her-email@example.com", // TODO
+  drive: "https://drive.google.com/", // TODO: link to the folder with all her work
+};
+
+// Order here = order on the page. Set `on: false` to hide a section.
+// icon: facebook | instagram | tiktok | youtube | x | linkedin | snapchat | link
+export const SOCIALS = [
+  { icon: "instagram", label: "Instagram", url: "https://www.instagram.com/" }, // TODO
+  { icon: "tiktok", label: "TikTok", url: "https://www.tiktok.com/" }, // TODO
+  { icon: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/" }, // TODO
+];
+
+export const SECTIONS = [
+  { id: "hero", on: true },
+  { id: "brands", on: true },
+  { id: "companies", on: true },
+  { id: "about", on: true },
+  { id: "certs", on: true },
+  { id: "work", on: true },
+  { id: "services", on: true },
+  { id: "path", on: true },
+  { id: "proof", on: true },
+  { id: "strategy", on: true },
+  { id: "writing", on: true },
+  { id: "process", on: true },
+  { id: "contact", on: true },
+];
+
+export const NAV = [
+  { label: "About", href: "#about" },
+  { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
+  { label: "My Path", href: "#path" },
+  { label: "Results", href: "#proof" },
+  { label: "Strategy", href: "#strategy" },
+  { label: "Writing", href: "#writing" },
+  { label: "Process", href: "#process" },
+  { label: "Contact", href: "#contact" },
+];
+
+export const HERO = {
+  image: "/images/hero.webp",
+  alt: "Portrait of Mariam Nagy at sunset by the sea",
+  title: "I turn ideas into content with a purpose.",
+  text: "Content plans, campaigns, scripts and creative direction for brands.",
+  primary: { label: "See my work", href: "#work" },
+  secondary: {
+    label: "Message me",
+    text: "Hi Mariam, I'd like to work with you.",
+  },
+  // icon: compass | pen | doc | mega | calendar
+  quick: [
+    { label: "Strategy", icon: "compass", href: "#strategy" },
+    { label: "Copy", icon: "pen", href: "#writing" },
+    { label: "Scripts", icon: "doc", href: "#writing" },
+    { label: "Campaigns", icon: "mega", href: "#work" },
+    { label: "Plans", icon: "calendar", href: "#strategy" },
+  ],
+};
+
+export const BRANDS = {
+  label: "Trusted by brands I worked with",
+  // logo: round logo in /public/images/brands (optional, empty circle until you add it)
+  items: [
+    { name: "Brand 1", logo: "/images/brands/1.webp" },
+    { name: "Brand 2", logo: "/images/brands/2.webp" },
+    { name: "Brand 3", logo: "/images/brands/3.webp" },
+    { name: "Brand 4", logo: "/images/brands/4.webp" },
+    { name: "Brand 5", logo: "/images/brands/5.webp" },
+    { name: "Brand 6", logo: "/images/brands/6.webp" },
+    { name: "Brand 7", logo: "/images/brands/7.webp" },
+    { name: "Brand 8", logo: "/images/brands/8.webp" },
+  ],
+};
+export const COMPANIES = {
+  // each group = one company + the logos of its clients. Write *word* in the label to make it italic
+  groups: [
+    {
+      label: "Selected Clients at *Company 1*",
+      items: [
+        { name: "Client 1", logo: "/images/companies/1.webp" },
+        { name: "Client 2", logo: "/images/companies/2.webp" },
+        { name: "Client 3", logo: "/images/companies/3.webp" },
+        { name: "Client 4", logo: "/images/companies/4.webp" },
+        { name: "Client 5", logo: "/images/companies/5.webp" },
+      ],
+    },
+  ],
+};
+export const ABOUT = {
+  title: "About me",
+  image: "/images/about.webp",
+  alt: "Mariam Nagy",
+  text: "I'm Mariam Nagy, a Content Strategist & Creative Lead turning ideas into purposeful content—from strategy and scripts to full brand campaigns.",
+  quote:
+    "“Great content should have a purpose, tell a story, and create impact.”",
+  // tone: brown | wine
+  stats: [
+    { value: "Lead", label: "Content Manager", tone: "brown" },
+    { value: "4+ Yrs", label: "Experience", tone: "wine" },
+    { value: "30+", label: "Campaigns", tone: "brown" },
+  ],
+};
+export const CERTS = {
+  eyebrow: "PROFESSIONAL DEVELOPMENT",
+  title: "Certifications",
+  text: "Professional learning, proven knowledge.",
+  button: "View Certificate",
+  // image: the certificate picture · alt: short description (SEO) · href: link to the original certificate (optional, the button is hidden when empty)
+  items: [
+    {
+      image: "/images/certs/1.webp",
+      alt: "Certificate of completion",
+      href: "",
+    },
+  ],
+};
+export const WORK = {
+  title: "My work",
+  hint: "tap any card to preview",
+  initial: 6, // works shown before "Show more"
+  more: "Show more",
+  less: "Show less",
+  aboutBtn: "About Campaign",
+  aboutEyebrow: "CAMPAIGN OVERVIEW",
+  aboutTitle: "About Campaign",
+  allLabel: "All", // text of the first filter chip
+  filters: [
+    {
+      id: "strategy",
+      label: "Strategy",
+      subs: [
+        { id: "brand", label: "Brand" },
+        { id: "audience", label: "Audience" },
+      ],
+    },
+    { id: "calendars", label: "Calendars", subs: [] },
+    {
+      id: "scripts",
+      label: "Scripts",
+      subs: [
+        { id: "reels", label: "Reels" },
+        { id: "captions", label: "Captions" },
+      ],
+    },
+    { id: "campaigns", label: "Campaigns", subs: [] },
+  ],
+  // type: image | video · cover: the image (or the video's thumbnail) · video: mp4 to play in the preview (optional) · href: external link (optional)
+  items: [
+    {
+      id: "w1",
+      cat: "strategy",
+      label: "STRATEGY",
+      title: "Brand Content Strategy",
+      type: "image",
+      cover: "/images/works/1.webp",
+      video: "",
+      text: "",
+      ratio: "",
+      href: "",
+      details: [
+        {
+          icon: "target",
+          label: "Campaign Objective",
+          value:
+            "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience.",
+        },
+        {
+          icon: "layers",
+          label: "Campaign Type",
+          value: "Educational Awareness Campaign",
+        },
+        {
+          icon: "clapper",
+          label: "Execution & Deliverables",
+          value:
+            "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision",
+        },
+      ],
+    },
+    {
+      id: "w2",
+      cat: "calendars",
+      label: "CALENDARS",
+      title: "Monthly Content Calendar",
+      type: "image",
+      cover: "/images/works/2.webp",
+      video: "",
+      text: "",
+      ratio: "",
+      href: "",
+      details: [
+        {
+          icon: "target",
+          label: "Campaign Objective",
+          value:
+            "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience.",
+        },
+        {
+          icon: "layers",
+          label: "Campaign Type",
+          value: "Educational Awareness Campaign",
+        },
+        {
+          icon: "clapper",
+          label: "Execution & Deliverables",
+          value:
+            "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision",
+        },
+      ],
+    },
+    {
+      id: "w3",
+      cat: "scripts",
+      label: "SCRIPTS",
+      title: "Reel Script Series",
+      type: "image",
+      cover: "/images/works/3.webp",
+      video: "",
+      text: "",
+      ratio: "",
+      href: "",
+      details: [
+        {
+          icon: "target",
+          label: "Campaign Objective",
+          value:
+            "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience.",
+        },
+        {
+          icon: "layers",
+          label: "Campaign Type",
+          value: "Educational Awareness Campaign",
+        },
+        {
+          icon: "clapper",
+          label: "Execution & Deliverables",
+          value:
+            "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision",
+        },
+      ],
+    },
+    {
+      id: "w4",
+      cat: "campaigns",
+      label: "CAMPAIGNS",
+      title: "Launch Campaign Concept",
+      type: "image",
+      cover: "/images/works/4.webp",
+      video: "",
+      text: "",
+      ratio: "",
+      href: "",
+      details: [
+        {
+          icon: "target",
+          label: "Campaign Objective",
+          value:
+            "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience.",
+        },
+        {
+          icon: "layers",
+          label: "Campaign Type",
+          value: "Educational Awareness Campaign",
+        },
+        {
+          icon: "clapper",
+          label: "Execution & Deliverables",
+          value:
+            "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision",
+        },
+      ],
+    },
+    {
+      id: "w5",
+      cat: "strategy",
+      label: "STRATEGY",
+      title: "Audience Research Report",
+      type: "image",
+      cover: "/images/works/5.webp",
+      video: "",
+      text: "",
+      ratio: "",
+      href: "",
+      details: [
+        {
+          icon: "target",
+          label: "Campaign Objective",
+          value:
+            "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience.",
+        },
+        {
+          icon: "layers",
+          label: "Campaign Type",
+          value: "Educational Awareness Campaign",
+        },
+        {
+          icon: "clapper",
+          label: "Execution & Deliverables",
+          value:
+            "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision",
+        },
+      ],
+    },
+    {
+      id: "w6",
+      cat: "scripts",
+      label: "SCRIPTS",
+      title: "Caption Bank",
+      type: "image",
+      cover: "/images/works/6.webp",
+      video: "",
+      text: "",
+      ratio: "",
+      href: "",
+      details: [
+        {
+          icon: "target",
+          label: "Campaign Objective",
+          value:
+            "Address key student pain points, provide practical advice, and strengthen the brand's connection with the audience.",
+        },
+        {
+          icon: "layers",
+          label: "Campaign Type",
+          value: "Educational Awareness Campaign",
+        },
+        {
+          icon: "clapper",
+          label: "Execution & Deliverables",
+          value:
+            "Campaign Concept & Key Messages\nScriptwriting\nVisual Direction & Design Supervision",
+        },
+      ],
+    },
+  ],
+};
+
+export const SERVICES = {
+  eyebrow: "WHAT I DO",
+  title: "Services",
+  text: "Everything your brand needs to show up with a clear idea, a steady plan and content people want to follow.",
+  // paper: white | sand | cream · tape: gold | pink
+  items: [
+    { title: "Content Strategy", paper: "white", tape: "gold" },
+    { title: "Content Planning", paper: "sand", tape: "pink" },
+    { title: "Campaign Development", paper: "cream", tape: "gold" },
+    { title: "Content Concepts", paper: "sand", tape: "gold" },
+    { title: "Audience Research", paper: "white", tape: "pink" },
+    { title: "Content Calendars", paper: "cream", tape: "gold" },
+  ],
+};
+
+export const PATH = {
+  eyebrow: "EXPERIENCE",
+  title: "My Path",
+  current: "CURRENT", // the last item is shown as the current role
+  items: [
+    "Social Media Moderator",
+    "Account Manager",
+    "Content Creator",
+    "Content Team Leader",
+    "Content Manager",
+    "General Manager",
+  ],
+};
+
+export const PROOF = {
+  eyebrow: "PROOF",
+  title: "Clients & Impact",
+  stamp: "ORGANIC",
+  sub: "real organic reach, no paid ads",
+  // sample numbers: replace with her real results. shots: screenshots of the analytics (optional)
+  tabs: [
+    {
+      id: "facebook",
+      label: "Facebook",
+      stats: [
+        { value: "823K", unit: "views", note: "35.2K eng." },
+        { value: "2.3M", unit: "views", note: "91.7K eng." },
+        { value: "1.2M", unit: "views", note: "2.4K follows" },
+      ],
+      shots: [
+        {
+          image: "/images/proof/fb-1.webp",
+          alt: "Facebook insights screenshot 1",
+        },
+        {
+          image: "/images/proof/fb-2.webp",
+          alt: "Facebook insights screenshot 2",
+        },
+        {
+          image: "/images/proof/fb-3.webp",
+          alt: "Facebook insights screenshot 3",
+        },
+      ],
+    },
+    {
+      id: "youtube",
+      label: "YouTube",
+      stats: [
+        { value: "412K", unit: "views", note: "18.6K eng." },
+        { value: "1.1M", unit: "views", note: "42.3K eng." },
+        { value: "640K", unit: "views", note: "5.1K subs" },
+      ],
+      shots: [
+        {
+          image: "/images/proof/yt-1.webp",
+          alt: "YouTube analytics screenshot 1",
+        },
+        {
+          image: "/images/proof/yt-2.webp",
+          alt: "YouTube analytics screenshot 2",
+        },
+        {
+          image: "/images/proof/yt-3.webp",
+          alt: "YouTube analytics screenshot 3",
+        },
+      ],
+    },
+  ],
+};
+
+export const STRATEGY = {
+  eyebrow: "STRATEGY",
+  title: "Content strategy",
+  plan: {
+    title: "Campaign plan: new term launch",
+    status: "DRAFT",
+    rows: [
+      { k: "GOAL", v: "Build awareness before the launch event." },
+      { k: "ACTIONS", v: "Educational posts, reels & story Q&As." },
+      { k: "FOLLOW-UP", v: "Track saves and bio-link registrations." },
+    ],
+  },
+  // dot: wine | gold | clay | brown | gray
+  week: [
+    { day: "MON", label: "Post", dot: "wine" },
+    { day: "TUE", label: "Story", dot: "gold" },
+    { day: "WED", label: "Reel", dot: "clay" },
+    { day: "THU", label: "Post", dot: "wine" },
+    { day: "FRI", label: "Poll", dot: "brown" },
+    { day: "SAT", label: "Slide", dot: "gold" },
+    { day: "SUN", label: "Rest", dot: "gray" },
+  ],
+};
+
+export const WRITING = {
+  eyebrow: "WRITING",
+  title: "Scripts and copywriting",
+  script: {
+    label: "REEL SCRIPT, 0:30",
+    // tone: wine | gold | brown
+    lines: [
+      {
+        time: "0:00-0:03",
+        kind: "HOOK",
+        text: "“Stop scrolling, this one is for you.”",
+        tone: "wine",
+      },
+      {
+        time: "0:03-0:22",
+        kind: "BODY",
+        text: "“Three quick points, one clear idea.”",
+        tone: "gold",
+      },
+      {
+        time: "0:22-0:30",
+        kind: "CTA",
+        text: "“Save it and send it to a friend.”",
+        tone: "brown",
+      },
+    ],
+  },
+  caption: {
+    badge: "CAPTION EXAMPLE",
+    text: "Clear value in the first line, built for parents and students to save and share.",
+  },
+  points: [
+    { left: "Hook-first writing", right: "every script" },
+    { left: "Tone of voice", right: "per brand" },
+    { left: "Captions", right: "per platform" },
+    { left: "Delivery", right: "on schedule" },
+  ],
+};
+
+export const PROCESS = {
+  eyebrow: "PROCESS",
+  title: "How we'll work together",
+  steps: [
+    { lead: "You share the vision", text: "Tell me about the brand and goal." },
+    {
+      lead: "I plan the content",
+      text: "Strategy, calendar and creative direction.",
+    },
+    {
+      lead: "I write and direct",
+      text: "Scripts, captions and concepts for review.",
+    },
+    { lead: "I deliver on time", text: "Every piece arrives on schedule." },
+  ],
+};
+
+export const CTA = {
+  eyebrow: "CONTACT",
+  title: "Let's make something worth sharing.",
+  text: "Available for content strategy roles, campaigns and collaborations.",
+  whatsapp: "Message me on WhatsApp",
+  drive: "View all my work on Google Drive",
+};
+
+export const ROBOT = {
+  image: "",
+  bubble: "Want to know more about me?",
+  hint: "tap me!",
+  title: "What would you like to know?",
+  items: [
+    { label: "Who I am", text: "A quick intro and my numbers", href: "#about" },
+    { label: "My work", text: "Strategies, calendars, scripts", href: "#work" },
+    {
+      label: "Services",
+      text: "What I can do for your brand",
+      href: "#services",
+    },
+    { label: "My path", text: "Where I started and where I am", href: "#path" },
+    { label: "Results", text: "Real organic reach", href: "#proof" },
+    {
+      label: "Let's talk",
+      text: "Message me on WhatsApp or email",
+      href: "#contact",
+    },
+  ],
+};
+
+export const FOOTER = { text: SITE.copyright };
+// custom icon images (empty = the built-in icon). Keys are the icon names used across the site
+export const ICONS = {
+  whatsapp: "",
+  mail: "",
+  drive: "",
+  arrow: "",
+  menu: "",
+  close: "",
+  play: "",
+};
+export const DEFAULTS = { SITE, CONTACT, SOCIALS, SECTIONS, NAV, HERO, BRANDS, COMPANIES, ABOUT, CERTS, WORK, SERVICES, PATH, PROOF, STRATEGY, WRITING, PROCESS, CTA, ROBOT, FOOTER, ICONS };
+
+
+===== src\lib\schema.js =====
+
+// Shared (client + server): describes every editable field of Mariam's site (colors & fonts excluded on purpose).
+// The dashboard UI is generated from it and the server uses it to sanitize whatever is saved.
+const T = (k, l, o = {}) => ({ k, l, t: "text", ...o });
+const A = (k, l, o = {}) => ({ k, l, t: "area", ...o });
+const U = (k, l, o = {}) => ({ k, l, t: "url", ...o });
+const M = (k, l, kind = "image", o = {}) => ({ k, l, t: "media", kind, ...o });
+const S = (k, l, options, o = {}) => ({ k, l, t: "select", options, ...o });
+const G = (k, l, fields) => ({ k, l, t: "group", fields });
+const R = (k, l, fields, o = {}) => ({ k, l, t: "array", fields, ...o });
+const ID = () => ({ k: "id", t: "id" });
+
+const ICONS_QUICK = [
+  ["compass", "بوصلة"],
+  ["pen", "قلم"],
+  ["doc", "مستند"],
+  ["mega", "ميجافون"],
+  ["calendar", "تقويم"],
+];
+const TONE2 = [
+  ["brown", "بني"],
+  ["wine", "عنابي"],
+];
+const PAPER = [
+  ["white", "أبيض"],
+  ["sand", "رملي"],
+  ["cream", "كريمي"],
+];
+const TAPE = [
+  ["gold", "ذهبي"],
+  ["pink", "وردي"],
+];
+const LINE = [
+  ["wine", "عنابي"],
+  ["gold", "ذهبي"],
+  ["brown", "بني"],
+];
+const DOT = [
+  ["wine", "عنابي"],
+  ["gold", "ذهبي"],
+  ["clay", "طين"],
+  ["brown", "بني"],
+  ["gray", "رمادي"],
+];
+const CATS = [
+  ["strategy", "Strategy"],
+  ["calendars", "Calendars"],
+  ["scripts", "Scripts"],
+  ["campaigns", "Campaigns"],
+];
+const ICONS_ABOUT = [
+  ["target", "هدف"],
+  ["layers", "نوع الحملة"],
+  ["users", "الجمهور"],
+  ["bulb", "الفكرة"],
+  ["chess", "الاستراتيجية"],
+  ["clapper", "التنفيذ"],
+  ["person", "دوري"],
+  ["monitor", "المنصات"],
+  ["chart", "النتائج"],
+];
+export const SECTION_LABELS = {
+  hero: "الهيرو",
+  brands: "البراندات",
+  companies: "الشركات (Trusted by)",
+  about: "عني",
+  certs: "الشهادات",
+  work: "الأعمال",
+  services: "الخدمات",
+  path: "المسار (My Path)",
+  proof: "النتائج (Clients & Impact)",
+  strategy: "الاستراتيجية",
+  writing: "الكتابة والسكريبتات",
+  process: "خطوات العمل",
+  contact: "التواصل",
+};
+export const SECTION_IDS = Object.keys(SECTION_LABELS);
+
+export const SCHEMA = [
+  {
+    k: "SITE",
+    l: "بيانات الموقع",
+    t: "group",
+    fields: [
+      T("name", "الاسم"),
+      T("role", "الوظيفة"),
+      T("title", "عنوان الصفحة (SEO)", { max: 120 }),
+      A("description", "وصف الموقع (SEO)", { max: 300 }),
+      { k: "keywords", l: "كلمات مفتاحية (افصل بفاصلة)", t: "tags" },
+      M("ogImage", "صورة المشاركة (OG)", "image", { maxW: 1200 }),
+      T("copyright", "حقوق النشر"),
+    ],
+  },
+  {
+    k: "CONTACT",
+    l: "واتساب وإيميل",
+    t: "group",
+    fields: [
+      U("whatsapp", "لينك واتساب (مثال https://wa.me/username)"),
+      T("email", "الإيميل", { max: 120 }),
+      U("drive", "لينك Google Drive"),
+    ],
+  },
+  {
+    k: "SOCIALS",
+    l: "السوشيال ميديا",
+    t: "array",
+    max: 10,
+    titleKey: "label",
+    fields: [
+      S("icon", "المنصة / الأيقونة", [
+        ["facebook", "فيسبوك"],
+        ["instagram", "إنستجرام"],
+        ["tiktok", "تيك توك"],
+        ["youtube", "يوتيوب"],
+        ["x", "X (تويتر)"],
+        ["linkedin", "لينكدإن"],
+        ["snapchat", "سناب شات"],
+        ["link", "لينك عام"],
+      ]),
+      T("label", "اسم الزر", { max: 24 }),
+      M("iconImage", "أيقونة مخصصة (فاضي = الافتراضية)", "image", { maxW: 200 }),
+      U("url", "اللينك"),
+    ],
+  },
+  { k: "SECTIONS", l: "ترتيب الأقسام", t: "sections" },
+  {
+    k: "NAV",
+    l: "قائمة التنقل",
+    t: "array",
+    max: 10,
+    titleKey: "label",
+    fields: [
+      T("label", "الاسم"),
+      T("href", "الرابط (مثال #work)", { max: 60 }),
+    ],
+  },
+  {
+    k: "HERO",
+    l: "الهيرو",
+    t: "group",
+    fields: [
+      M("image", "صورة الهيرو", "image", { maxW: 1400 }),
+      T("alt", "وصف الصورة (SEO)"),
+      A("title", "العنوان الرئيسي", { max: 160 }),
+      A("text", "النص", { max: 300 }),
+      G("primary", "الزر الأساسي", [
+        T("label", "نص الزر"),
+        T("href", "الرابط", { max: 60 }),
+      ]),
+      G("secondary", "الزر الثانوي (واتساب)", [T("label", "نص الزر")]),
+      R(
+        "quick",
+        "الأيقونات الدائرية",
+        [
+          T("label", "الاسم"),
+          S("icon", "الأيقونة", ICONS_QUICK),
+          M("iconImage", "أيقونة مخصصة (فاضي = الافتراضية)", "image", {
+            maxW: 200,
+          }),
+          T("href", "الرابط", { max: 60 }),
+        ],
+        { fixed: true, titleKey: "label" },
+      ),
+    ],
+  },
+  {
+    k: "BRANDS",
+    l: "البراندات",
+    t: "group",
+    fields: [
+      T("label", "العنوان"),
+      M("iconImage", "أيقونة القسم (فاضي = الافتراضية)", "image", { maxW: 200 }),
+      R(
+        "items",
+        "البراندات",
+        [T("name", "الاسم"), M("logo", "اللوجو", "image", { maxW: 300 })],
+        { max: 60, titleKey: "name" },
+      ),
+    ],
+  },
+  {
+    k: "COMPANIES",
+    l: "الشركات (Selected Clients)",
+    t: "group",
+    fields: [
+      R(
+        "groups",
+        "الشركات (كل شركة ليها عملاءها، أضف / احذف / رتّب)",
+        [
+          T(
+            "label",
+            "العنوان (مثال: Selected Clients at *ReachX*، الكلمة بين نجمتين بتبقى مائلة)",
+            { max: 80 },
+          ),
+          M("iconImage", "أيقونة الشركة (فاضي = الافتراضية)", "image", { maxW: 200 }),
+          R(
+            "items",
+            "لوجوهات العملاء",
+            [
+              T("name", "اسم العميل"),
+              M("logo", "اللوجو", "image", { maxW: 300 }),
+            ],
+            { max: 60, titleKey: "name" },
+          ),
+        ],
+        { max: 10, titleKey: "label" },
+      ),
+    ],
+  },
+  {
+    k: "ABOUT",
+    l: "عني",
+    t: "group",
+    fields: [
+      T("title", "العنوان"),
+      M("image", "الصورة", "image", { maxW: 600 }),
+      T("alt", "وصف الصورة"),
+      A("text", "النص", { max: 800 }),
+      A("quote", "الاقتباس", { max: 300 }),
+      R(
+        "stats",
+        "الأرقام (3)",
+        [
+          T("value", "الرقم", { max: 12 }),
+          T("label", "الوصف"),
+          S("tone", "اللون", TONE2),
+        ],
+        { fixed: true, titleKey: "label" },
+      ),
+    ],
+  },
+  {
+    k: "CERTS",
+    l: "الشهادات",
+    t: "group",
+    fields: [
+      T("eyebrow", "العنوان الصغير"),
+      T("title", "العنوان"),
+      A("text", "الجملة تحت العنوان", { max: 200 }),
+      T("button", "نص الزر", { max: 30 }),
+      R(
+        "items",
+        "الشهادات (أضف / احذف / رتّب)",
+        [
+          M("image", "صورة الشهادة", "image", { maxW: 1400 }),
+          T("alt", "وصف الشهادة (SEO)", { max: 120 }),
+          U("href", "لينك الشهادة الأصلية (فاضي = الزر مخفي)"),
+        ],
+        { max: 6, titleKey: "alt" },
+      ),
+    ],
+  },
+  {
+    k: "WORK",
+    l: "الأعمال",
+    t: "group",
+    fields: [
+      T("title", "العنوان"),
+      T("hint", "الجملة المكتوبة بخط اليد"),
+      {
+        k: "initial",
+        l: "عدد الأعمال قبل Show more",
+        t: "number",
+        min: 2,
+        max: 24,
+      },
+      T("more", "نص Show more", { max: 20 }),
+      T("less", "نص Show less", { max: 20 }),
+      T("aboutBtn", "نص زر About", { max: 30 }),
+      T("aboutEyebrow", "العنوان الصغير في صفحة التفاصيل", { max: 40 }),
+      T("aboutTitle", "عنوان صفحة التفاصيل", { max: 40 }),
+      T("allLabel", "اسم الفلتر الأول (All)", { max: 20 }),
+      R(
+        "filters",
+        "التصنيفات الرئيسية (أضف / احذف / رتّب)",
+        [
+          ID(),
+          T("label", "اسم التصنيف", { max: 24 }),
+          R(
+            "subs",
+            "التصنيفات الفرعية (تظهر تحت الرئيسي لما يتضغط)",
+            [ID(), T("label", "اسم التصنيف الفرعي", { max: 24 })],
+            { max: 12, titleKey: "label" },
+          ),
+        ],
+        { max: 10, titleKey: "label" },
+      ),
+      R(
+        "items",
+        "الأعمال",
+        [
+          ID(),
+          S("type", "نوع العمل", [
+            ["image", "صورة"],
+            ["video", "فيديو"],
+          ]),
+          M("cover", "الصورة (أو غلاف الفيديو)", "image", {
+            maxW: 900,
+            ratio: "ratio",
+          }),
+          M("video", "الفيديو (حتى 100MB، الغلاف بيتلقط تلقائياً)", "video", {
+            cover: "cover",
+            showIf: ["type", "video"],
+          }),
+          { k: "cat", l: "التصنيف", t: "cat" },
+          { k: "sub", l: "التصنيف الفرعي (اختياري)", t: "sub" },
+          T("label", "الكلمة الصغيرة (اختياري)", { max: 24 }),
+          T("title", "العنوان (اختياري، لو فاضي مش بيظهر)"),
+          A("text", "الوصف (اختياري)", { max: 300 }),
+          T("ratio", "الأبعاد (مثال 9:16 أو 1080x1920، فاضي = تلقائي)", {
+            max: 16,
+          }),
+          U("href", "لينك خارجي (اختياري)"),
+          R(
+            "details",
+            "تفاصيل العمل (صفحة About، فاضي = الزر مخفي)",
+            [
+              S("icon", "الأيقونة", ICONS_ABOUT),
+              M("iconImage", "أيقونة مخصصة (فاضي = الافتراضية)", "image", { maxW: 200 }),
+              T("label", "العنوان (مثال: Campaign Objective)", { max: 40 }),
+              A("value", "القيمة (كل سطر جديد = نقطة، سطر واحد = فقرة)", {
+                max: 600,
+              }),
+            ],
+            { max: 12, titleKey: "label" },
+          ),
+        ],
+        { max: 40, titleKey: "title" },
+      ),
+    ],
+  },
+  {
+    k: "SERVICES",
+    l: "الخدمات",
+    t: "group",
+    fields: [
+      T("eyebrow", "العنوان الصغير"),
+      T("title", "العنوان"),
+      A("text", "النص"),
+      R(
+        "items",
+        "الخدمات (الأفضل 6)",
+        [
+          T("title", "العنوان"),
+          S("paper", "لون الورقة", PAPER),
+          S("tape", "لون الشريط", TAPE),
+        ],
+        { max: 12, titleKey: "title" },
+      ),
+    ],
+  },
+  {
+    k: "PATH",
+    l: "المسار",
+    t: "group",
+    fields: [
+      T("eyebrow", "العنوان الصغير"),
+      T("title", "العنوان"),
+      T("current", "كلمة الوظيفة الحالية"),
+      { k: "items", l: "المراحل (الأخيرة = الحالية)", t: "tags" },
+    ],
+  },
+  {
+    k: "PROOF",
+    l: "النتائج",
+    t: "group",
+    fields: [
+      T("eyebrow", "العنوان الصغير"),
+      T("title", "العنوان"),
+      T("stamp", "الختم"),
+      T("sub", "الجملة بخط اليد"),
+      R(
+        "tabs",
+        "المنصات",
+        [
+          ID(),
+          T("label", "الاسم"),
+          R(
+            "stats",
+            "الأرقام (3)",
+            [
+              T("value", "الرقم", { max: 12 }),
+              T("unit", "الوحدة"),
+              T("note", "ملاحظة"),
+            ],
+            { fixed: true, titleKey: "value" },
+          ),
+          R(
+            "shots",
+            "صور السكرين شوت (3)",
+            [
+              M("image", "الصورة", "image", { maxW: 900 }),
+              T("alt", "وصف الصورة (SEO)"),
+            ],
+            { fixed: true, titleKey: "alt" },
+          ),
+        ],
+        { fixed: true, titleKey: "label" },
+      ),
+    ],
+  },
+  {
+    k: "STRATEGY",
+    l: "الاستراتيجية",
+    t: "group",
+    fields: [
+      T("eyebrow", "العنوان الصغير"),
+      T("title", "العنوان"),
+      G("plan", "كارت الخطة", [
+        T("title", "العنوان"),
+        T("status", "الحالة (DRAFT)", { max: 16 }),
+        R("rows", "الصفوف", [T("k", "العنوان", { max: 20 }), T("v", "النص")], {
+          fixed: true,
+          titleKey: "k",
+        }),
+      ]),
+      R(
+        "week",
+        "الأسبوع",
+        [
+          T("day", "اليوم", { max: 4 }),
+          T("label", "النوع", { max: 12 }),
+          S("dot", "لون النقطة", DOT),
+        ],
+        { fixed: true, titleKey: "day" },
+      ),
+    ],
+  },
+  {
+    k: "WRITING",
+    l: "الكتابة والسكريبتات",
+    t: "group",
+    fields: [
+      T("eyebrow", "العنوان الصغير"),
+      T("title", "العنوان"),
+      G("script", "كارت السكريبت", [
+        T("label", "العنوان"),
+        R(
+          "lines",
+          "السطور",
+          [
+            T("time", "الوقت", { max: 16 }),
+            T("kind", "النوع (HOOK)", { max: 12 }),
+            T("text", "النص"),
+            S("tone", "اللون", LINE),
+          ],
+          { max: 6, titleKey: "kind" },
+        ),
+      ]),
+      G("caption", "كارت الكابشن", [T("badge", "الشارة"), A("text", "النص")]),
+      R("points", "النقاط", [T("left", "النص"), T("right", "الكلمة اليمين")], {
+        max: 8,
+        titleKey: "left",
+      }),
+    ],
+  },
+  {
+    k: "PROCESS",
+    l: "خطوات العمل",
+    t: "group",
+    fields: [
+      T("eyebrow", "العنوان الصغير"),
+      T("title", "العنوان"),
+      R("steps", "الخطوات", [T("lead", "العنوان"), T("text", "الوصف")], {
+        max: 8,
+        titleKey: "lead",
+      }),
+    ],
+  },
+  {
+    k: "CTA",
+    l: "قسم التواصل",
+    t: "group",
+    fields: [
+      T("eyebrow", "العنوان الصغير"),
+      T("title", "العنوان"),
+      A("text", "النص"),
+      T("whatsapp", "زر واتساب"),
+      T("drive", "زر Drive"),
+    ],
+  },
+  {
+    k: "ROBOT",
+    l: "الروبوت المساعد",
+    t: "group",
+    fields: [
+      T("bubble", "السؤال اللي بيظهر (فاضي = بدون فقاعة)", { max: 60 }),
+      T("hint", "الجملة الصغيرة (مثال tap me!)", { max: 24 }),
+      T("title", "عنوان النافذة", { max: 60 }),
+      M("image", "صورة الروبوت (فاضي = الشكل الافتراضي)", "image", {
+        maxW: 300,
+      }),
+      R(
+        "items",
+        "الأقسام في النافذة (فاضي = الروبوت يختفي)",
+        [
+          T("label", "الاسم", { max: 30 }),
+          T("text", "وصف قصير", { max: 60 }),
+          T("href", "الرابط (مثال #work)", { max: 60 }),
+        ],
+        { max: 8, titleKey: "label" },
+      ),
+    ],
+  },
+    { k: "ICONS", l: "أيقونات الموقع", t: "group", fields: [
+    M("whatsapp", "أيقونة واتساب (زر التواصل)", "image", { maxW: 200 }),
+    M("mail", "أيقونة الإيميل", "image", { maxW: 200 }),
+    M("drive", "أيقونة Google Drive", "image", { maxW: 200 }),
+    M("arrow", "أيقونة السهم (الأزرار والروبوت)", "image", { maxW: 200 }),
+    M("menu", "أيقونة القائمة (الموبايل)", "image", { maxW: 200 }),
+    M("close", "أيقونة الإغلاق", "image", { maxW: 200 }),
+    M("play", "أيقونة تشغيل الفيديو", "image", { maxW: 200 }),
+  ] },
+  { k: "FOOTER", l: "الفوتر", t: "group", fields: [T("text", "النص")] },
+];
+const ctrl = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+const str = (v, max, d = "") =>
+  typeof v === "string" ? v.replace(ctrl, "").slice(0, max) : d;
+const rid = () => "i" + Math.random().toString(36).slice(2, 9);
+const safeLink = (v) =>
+  v === "" ||
+  (/^(\/|#|https:\/\/|http:\/\/)/.test(v) &&
+    !v.startsWith("//") &&
+    !/\s/.test(v));
+
+export function clean(f, v, d, ctx = {}) {
+  switch (f.t) {
+    case "text": {
+      const s = str(v, f.max || 200, d).trim();
+      return f.digits ? s.replace(/\D/g, "") : s;
+    }
+    case "area":
+      return str(v, f.max || 1000, d).trim();
+    case "id":
+      return typeof v === "string" && /^[a-z0-9_-]{1,24}$/.test(v)
+        ? v
+        : d || rid();
+    case "url": {
+      let s = str(v, 500, d).trim();
+      if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$)/i.test(s))
+        s = "https://" + s;
+      return safeLink(s) ? s : d || "";
+    }
+    case "media": {
+      const s = str(v, 600, d).trim();
+      const ok =
+        s === "" ||
+        (s.startsWith("/") && !s.startsWith("//") && !/\s\s/.test(s)) ||
+        (ctx.mediaBase && s.startsWith(ctx.mediaBase + "/"));
+      return ok ? s : d || "";
+    }
+    case "select":
+      return f.options.some(([o]) => o === v) ? v : (d ?? f.options[0][0]);
+    case "number": {
+      const n = Math.round(Number(v));
+      return Number.isFinite(n)
+        ? Math.min(f.max ?? 1e6, Math.max(f.min ?? 0, n))
+        : (d ?? f.min ?? 0);
+    }
+    case "cat":
+    case "sub":
+      return typeof v === "string" && /^[a-z0-9_-]{1,24}$/.test(v)
+        ? v
+        : d || "";
+    case "bool":
+      return !!v;
+    case "tags":
+      return Array.isArray(v)
+        ? v
+            .map((x) => str(x, 60).trim())
+            .filter(Boolean)
+            .slice(0, 20)
+        : d || [];
+    case "group": {
+      const o = { ...(d || {}) };
+      for (const s of f.fields) o[s.k] = clean(s, v?.[s.k], d?.[s.k], ctx);
+      return o;
+    }
+    case "array": {
+      if (!Array.isArray(v)) return d || [];
+      const build = (it, base) => {
+        const o = { ...(base || {}) };
+        for (const s of f.fields)
+          o[s.k] = clean(s, it?.[s.k], base?.[s.k], ctx);
+        return o;
+      };
+      if (f.fixed && d) return d.map((base, i) => build(v[i], base));
+      return v.slice(0, f.max || 60).map((it) => build(it, undefined));
+    }
+    case "sections": {
+      const seen = new Set();
+      const out = [];
+      for (const s of Array.isArray(v) ? v : [])
+        if (SECTION_IDS.includes(s?.id) && !seen.has(s.id)) {
+          seen.add(s.id);
+          out.push({ id: s.id, on: !!s.on });
+        }
+      // a section missing from saved data is inserted right after the section that precedes it by default (not at the end of the page)
+      SECTION_IDS.forEach((id, n) => {
+        if (seen.has(id)) return;
+        let at = 0;
+        for (let p = n - 1; p >= 0; p--) {
+          const idx = out.findIndex((s) => s.id === SECTION_IDS[p]);
+          if (idx >= 0) {
+            at = idx + 1;
+            break;
+          }
+        }
+        out.splice(at, 0, { id, on: true });
+        seen.add(id);
+      });
+      return out;
+    }
+    default:
+      return d;
+  }
+}
+
+export function sanitizeContent(input, defaults, mediaBase = "") {
+  const out = { ...defaults };
+  if (input && typeof input === "object")
+    for (const f of SCHEMA)
+      if (f.k in input)
+        out[f.k] = clean(f, input[f.k], defaults[f.k], { mediaBase });
+  out.SITE = { ...out.SITE, url: defaults.SITE.url };
+  return out;
+}
+
+export function blank(fields) {
+  const o = {};
+  for (const f of fields) {
+    o[f.k] =
+      f.t === "select"
+        ? f.options[0][0]
+        : f.t === "group"
+          ? blank(f.fields)
+          : f.t === "array" || f.t === "tags"
+            ? []
+            : f.t === "number"
+              ? (f.min ?? 0)
+              : f.t === "id"
+                ? rid()
+                : "";
+  }
+  return o;
+}
+
+
+===== src\lib\content.js =====
+
+import "server-only";
+import { unstable_cache } from "next/cache";
+import { DEFAULTS } from "@/data/site";
+import { sanitizeContent } from "@/lib/schema";
+import { firebaseConfigured, db } from "@/lib/firebase-admin";
+
+export const CONTENT_DOC = process.env.CONTENT_DOC || "content"; // use a different value for each website on the same Firebase project
+export const mediaBase = () => (process.env.R2_PUBLIC_URL || "").replace(/\/$/, "");
+
+// Reads Firestore once and caches it until the dashboard saves (revalidateTag("content")).
+// => the public site costs ~0 Firestore reads.
+const load = unstable_cache(
+  async () => { const s = await db().collection("site").doc(CONTENT_DOC).get(); return s.exists ? s.data().content ?? null : null; },
+  ["site-content", CONTENT_DOC],
+  { tags: ["content"], revalidate: 86400 },
+);
+
+export async function getContent() {
+  if (!firebaseConfigured) return DEFAULTS;
+  try {
+    const saved = await load();
+    return saved ? sanitizeContent(saved, DEFAULTS, mediaBase()) : DEFAULTS;
+  } catch (e) {
+    console.error("content load failed, using defaults:", e?.message);
+    return DEFAULTS;
+  }
+}
+
+// Fresh read (dashboard only, not cached)
+export async function getContentFresh() {
+  if (!firebaseConfigured) return { content: DEFAULTS, source: "defaults" };
+  const s = await db().collection("site").doc(CONTENT_DOC).get();
+  return s.exists && s.data().content ? { content: sanitizeContent(s.data().content, DEFAULTS, mediaBase()), source: "firestore" } : { content: DEFAULTS, source: "defaults" };
+}
+
+// every R2 key referenced by a content object
+export function mediaKeys(content) {
+  const base = mediaBase(); const out = new Set();
+  if (!base) return out;
+  const walk = (v) => { if (typeof v === "string") { if (v.startsWith(base + "/")) out.add(v.slice(base.length + 1)); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") Object.values(v).forEach(walk); };
+  walk(content);
+  return out;
+}
+
+
+===== src\lib\assets.js =====
+
+import fs from "node:fs";
+import path from "node:path";
+
+// Server-side check: a missing photo shows a clean placeholder instead of a broken image.
+// Local files (/images/..) are checked on disk, Cloudflare R2 files only if they are on our configured public URL.
+const cache = new Map();
+const base = (process.env.R2_PUBLIC_URL || "").replace(/\/$/, "");
+export function exists(src) {
+  if (!src || typeof src !== "string") return false;
+  if (/^https:\/\//.test(src)) return !!base && src.startsWith(base + "/");
+  if (!src.startsWith("/") || src.includes("..")) return false;
+  if (!cache.has(src)) cache.set(src, fs.existsSync(path.join(process.cwd(), "public", src)));
+  return cache.get(src);
+}
+
+
+===== package.json =====
+
+{
+  "name": "mariam-nagy-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@aws-sdk/client-s3": "^3.1183.0",
+    "@aws-sdk/s3-request-presigner": "^3.1183.0",
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.5.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/caveat": "^5.1.0",
+    "@fontsource-variable/dm-sans": "^5.1.0",
+    "@fontsource/dm-serif-display": "^5.1.0",
+    "@fontsource/special-elite": "^5.1.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14"
+  },
+  "overrides": {
+    "jwks-rsa": "3.2.0"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
+
+===== next.config.mjs =====
+
+const dev = process.env.NODE_ENV !== "production";
+const R2 = (process.env.R2_PUBLIC_URL || "").replace(/\/$/, "");
+const r2Origin = R2 ? new URL(R2).origin : "";
+const r2Api = "https://*.r2.cloudflarestorage.com";
+const firebase = "https://identitytoolkit.googleapis.com https://securetoken.googleapis.com";
+
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${r2Origin}`,
+  `media-src 'self' blob: ${r2Origin}`,
+  "font-src 'self'",
+  `connect-src 'self' ${r2Api} ${firebase}`,
+  "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "object-src 'none'",
+].join("; ");
+
+/** @type {import('next').NextConfig} */
+export default {
+  poweredByHeader: false,
+  reactStrictMode: true,
+  serverExternalPackages: ["firebase-admin", "@google-cloud/firestore", "@aws-sdk/client-s3", "@aws-sdk/s3-request-presigner"],
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [360, 414, 640, 828, 1080, 1440, 1920],
+    minimumCacheTTL: 31536000, // cache optimized images for a year => fewer re-optimizations
+    remotePatterns: [{ protocol: "https", hostname: "*.r2.dev", pathname: "/**" }, ...(R2 ? [{ protocol: "https", hostname: new URL(R2).hostname, pathname: "/**" }] : [])],
+  },
+  async headers() {
+    const sec = [
+      { key: "Content-Security-Policy", value: csp },
+      { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+      { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+    ];
+    return [
+      { source: "/:path*", headers: sec },
+      { source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/videos/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/admin", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    ];
+  },
+};
+
+
+===== GIT LOG =====
+
+6b8fb66 redeploy
+9d9d0ba trigger deploy
+251be36 add control icons
+8203354 add control photo in robot
+a185ec2 add details modal in card work
+35b301d add sub category
+24958c2 update brands section
+52d5fb4 add cert section
+
+===== GIT STATUS =====
+
+
