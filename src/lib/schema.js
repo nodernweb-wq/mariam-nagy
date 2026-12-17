@@ -47,7 +47,17 @@ const CATS = [
   ["scripts", "Scripts"],
   ["campaigns", "Campaigns"],
 ];
-
+const ICONS_ABOUT = [
+  ["target", "هدف"],
+  ["layers", "نوع الحملة"],
+  ["users", "الجمهور"],
+  ["bulb", "الفكرة"],
+  ["chess", "الاستراتيجية"],
+  ["clapper", "التنفيذ"],
+  ["person", "دوري"],
+  ["monitor", "المنصات"],
+  ["chart", "النتائج"],
+];
 export const SECTION_LABELS = {
   hero: "الهيرو",
   brands: "البراندات",
@@ -250,6 +260,9 @@ export const SCHEMA = [
       },
       T("more", "نص Show more", { max: 20 }),
       T("less", "نص Show less", { max: 20 }),
+      T("aboutBtn", "نص زر About", { max: 30 }),
+      T("aboutEyebrow", "العنوان الصغير في صفحة التفاصيل", { max: 40 }),
+      T("aboutTitle", "عنوان صفحة التفاصيل", { max: 40 }),
       T("allLabel", "اسم الفلتر الأول (All)", { max: 20 }),
       R(
         "filters",
@@ -292,6 +305,10 @@ export const SCHEMA = [
             max: 16,
           }),
           U("href", "لينك خارجي (اختياري)"),
+                R("details", "تفاصيل العمل (صفحة About، فاضي = الزر مخفي)", [
+        S("icon", "الأيقونة", ICONS_ABOUT), T("label", "العنوان (مثال: Campaign Objective)", { max: 40 }),
+        A("value", "القيمة (كل سطر جديد = نقطة، سطر واحد = فقرة)", { max: 600 }),
+      ], { max: 12, titleKey: "label" }),
         ],
         { max: 40, titleKey: "title" },
       ),
